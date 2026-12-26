@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "scenes": {
+    "lobby": "/art/lobby.webp",
+    "map": "/art/map.webp",
+    "forest": "/art/forest.webp",
+    "abbey": "/art/abbey.webp"
+  },
+  "sprites": [
+    {
+      "body": "/art/h0.webp",
+      "face": [60, 10],
+      "attack": "/art/a0.webp"
+    },
+    {
+      "body": "/art/h1.webp",
+      "face": [54, 11],
+      "attack": "/art/a1.webp"
+    },
+    {
+      "body": "/art/h2.webp",
+      "face": [51, 11],
+      "attack": "/art/a2.webp"
+    },
+    {
+      "body": "/art/h3.webp",
+      "face": [57, 11],
+      "attack": "/art/a3.webp"
+    },
+    {
+      "body": "/art/h4.webp",
+      "face": [53, 14],
+      "attack": "/art/a4.webp"
+    },
+    {
+      "body": "/art/h5.webp",
+      "face": [53, 10],
+      "attack": "/art/a5.webp"
+    },
+    {
+      "body": "/art/h6.webp",
+      "face": [56, 11],
+      "attack": "/art/a6.webp"
+    },
+    {
+      "body": "/art/h7.webp",
+      "face": [59, 13],
+      "attack": "/art/a7.webp"
+    },
+    {
+      "body": "/art/h8.webp",
+      "face": [55, 13],
+      "attack": "/art/a8.webp"
+    },
+    {
+      "body": "/art/h9.webp",
+      "face": [59, 12],
+      "attack": "/art/a9.webp"
+    },
+    {
+      "body": "/art/h10.webp",
+      "face": [59, 12],
+      "attack": "/art/a10.webp"
+    },
+    {
+      "body": "/art/h11.webp",
+      "face": [51, 11],
+      "attack": "/art/a11.webp"
+    },
+    {
+      "body": "/art/h12.webp",
+      "face": [61, 19],
+      "attack": "/art/a12.webp"
+    },
+    {
+      "body": "/art/h13.webp",
+      "face": [55, 13],
+      "attack": "/art/a13.webp"
+    },
+    {
+      "body": "/art/h14.webp",
+      "face": [56, 11],
+      "attack": "/art/a14.webp"
+    },
+    {
+      "body": "/art/h15.webp",
+      "face": [58, 16],
+      "attack": "/art/a15.webp"
+    },
+    {
+      "body": "/art/h16.webp",
+      "face": [59, 10],
+      "attack": "/art/a16.webp"
+    },
+    {
+      "body": "/art/h17.webp",
+      "face": [56, 14],
+      "attack": "/art/a17.webp"
+    },
+    {
+      "body": "/art/h18.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h19.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h20.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h21.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h22.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h23.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h24.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h25.webp",
+      "face": [50, 25]
+    }
+  ],
+  "icons": [
+    "/art/i0.webp",
+    "/art/i1.webp",
+    "/art/i2.webp",
+    "/art/i3.webp",
+    "/art/i4.webp",
+    "/art/i5.webp",
+    "/art/i6.webp",
+    "/art/i7.webp",
+    "/art/i8.webp",
+    "/art/i9.webp",
+    "/art/i10.webp",
+    "/art/i11.webp",
+    "/art/i12.webp",
+    "/art/i13.webp",
+    "/art/i14.webp",
+    "/art/i15.webp"
+  ],
+  "items": [
+    "/art/g0.webp",
+    "/art/g1.webp",
+    "/art/g2.webp",
+    "/art/g3.webp",
+    "/art/g4.webp",
+    "/art/g5.webp",
+    "/art/g6.webp",
+    "/art/g7.webp",
+    "/art/g8.webp",
+    "/art/g9.webp",
+    "/art/g10.webp",
+    "/art/g11.webp",
+    "/art/g12.webp",
+    "/art/g13.webp",
+    "/art/g14.webp",
+    "/art/g15.webp"
+  ],
+  "action": "/art/adventure.webp",
+  "materials": [
+    "/art/m0.webp",
+    "/art/m1.webp",
+    "/art/m2.webp",
+    "/art/m3.webp",
+    "/art/m4.webp",
+    "/art/m5.webp",
+    "/art/m6.webp",
+    "/art/m7.webp",
+    "/art/m8.webp",
+    "/art/m9.webp"
+  ]
+}

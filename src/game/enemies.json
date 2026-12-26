@@ -1,0 +1,98 @@
+[
+  {
+    "id": 0,
+    "name": "Fang",
+    "hp": 880,
+    "atk": 65,
+    "def": 23,
+    "element": 3,
+    "job": 1,
+    "boss": false,
+    "art": 18,
+    "thai": "เขี้ยวเงิน"
+  },
+  {
+    "id": 1,
+    "name": "Scavenger",
+    "hp": 1040,
+    "atk": 60,
+    "def": 36,
+    "element": 2,
+    "job": 0,
+    "boss": false,
+    "art": 19,
+    "thai": "ก็อบลินจอมปล้น"
+  },
+  {
+    "id": 2,
+    "name": "Deadeye",
+    "hp": 780,
+    "atk": 74,
+    "def": 20,
+    "element": 6,
+    "job": 2,
+    "boss": false,
+    "art": 20,
+    "thai": "พลธนูกระดูก"
+  },
+  {
+    "id": 3,
+    "name": "Rootguard",
+    "hp": 1360,
+    "atk": 59,
+    "def": 50,
+    "element": 2,
+    "job": 0,
+    "boss": false,
+    "art": 21,
+    "thai": "ผู้พิทักษ์รากไม้"
+  },
+  {
+    "id": 4,
+    "name": "Ash Knight",
+    "hp": 1240,
+    "atk": 72,
+    "def": 47,
+    "element": 0,
+    "job": 1,
+    "boss": false,
+    "art": 22,
+    "thai": "อัศวินเถ้าถ่าน"
+  },
+  {
+    "id": 5,
+    "name": "Veil",
+    "hp": 920,
+    "atk": 85,
+    "def": 23,
+    "element": 7,
+    "job": 3,
+    "boss": false,
+    "art": 23,
+    "thai": "ภูตม่านหมอก"
+  },
+  {
+    "id": 6,
+    "name": "Verdant Wyrm",
+    "hp": 5100,
+    "atk": 115,
+    "def": 59,
+    "element": 3,
+    "job": 5,
+    "boss": true,
+    "art": 24,
+    "thai": "มังกรไพร"
+  },
+  {
+    "id": 7,
+    "name": "King of Cinders",
+    "hp": 6500,
+    "atk": 135,
+    "def": 66,
+    "element": 0,
+    "job": 3,
+    "boss": true,
+    "art": 25,
+    "thai": "ราชาเถ้าถ่าน"
+  }
+]

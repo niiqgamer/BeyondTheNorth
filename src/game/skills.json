@@ -1,0 +1,218 @@
+[
+  {
+    "id": 0,
+    "name": "Shield Bash",
+    "thai": "กระแทกโล่",
+    "power": 2.2,
+    "effect": "stun",
+    "cd": 5,
+    "mana": 18
+  },
+  {
+    "id": 1,
+    "name": "Rampart",
+    "thai": "กำแพง",
+    "power": 2.5,
+    "effect": "shield",
+    "cd": 7,
+    "mana": 22
+  },
+  {
+    "id": 2,
+    "name": "Challenge",
+    "thai": "ท้าทาย",
+    "power": 1.45,
+    "effect": "taunt",
+    "cd": 9,
+    "mana": 25
+  },
+  {
+    "id": 3,
+    "name": "Solar Aegis",
+    "thai": "โล่สุริยะ",
+    "power": 4.4,
+    "effect": "ward",
+    "cd": 12,
+    "mana": 70
+  },
+  {
+    "id": 4,
+    "name": "Twin Edge",
+    "thai": "คมคู่",
+    "power": 1.7,
+    "effect": "twin",
+    "cd": 5,
+    "mana": 18
+  },
+  {
+    "id": 5,
+    "name": "Cinder Cut",
+    "thai": "ฟันเพลิง",
+    "power": 2,
+    "effect": "burn",
+    "cd": 7,
+    "mana": 22
+  },
+  {
+    "id": 6,
+    "name": "Sunder",
+    "thai": "ผ่าเกราะ",
+    "power": 2.4,
+    "effect": "expose",
+    "cd": 9,
+    "mana": 25
+  },
+  {
+    "id": 7,
+    "name": "Red Horizon",
+    "thai": "ขอบฟ้าแดง",
+    "power": 4.6,
+    "effect": "aoe",
+    "cd": 12,
+    "mana": 70
+  },
+  {
+    "id": 8,
+    "name": "Hawkeye",
+    "thai": "ตาเหยี่ยว",
+    "power": 3.1,
+    "effect": "snipe",
+    "cd": 5,
+    "mana": 18
+  },
+  {
+    "id": 9,
+    "name": "Briar Rain",
+    "thai": "ฝนหนาม",
+    "power": 1.65,
+    "effect": "aoe",
+    "cd": 7,
+    "mana": 22
+  },
+  {
+    "id": 10,
+    "name": "Venom",
+    "thai": "พิษ",
+    "power": 2,
+    "effect": "poison",
+    "cd": 9,
+    "mana": 25
+  },
+  {
+    "id": 11,
+    "name": "Star Shower",
+    "thai": "ฝนดาว",
+    "power": 5,
+    "effect": "aoe",
+    "cd": 12,
+    "mana": 70
+  },
+  {
+    "id": 12,
+    "name": "Dark Pulse",
+    "thai": "คลื่นมืด",
+    "power": 2.4,
+    "effect": "expose",
+    "cd": 5,
+    "mana": 18
+  },
+  {
+    "id": 13,
+    "name": "Frostbind",
+    "thai": "เยือกแข็ง",
+    "power": 2,
+    "effect": "freeze",
+    "cd": 7,
+    "mana": 22
+  },
+  {
+    "id": 14,
+    "name": "Wildfire",
+    "thai": "ไฟป่า",
+    "power": 1.65,
+    "effect": "aoe",
+    "cd": 9,
+    "mana": 25
+  },
+  {
+    "id": 15,
+    "name": "Eclipse",
+    "thai": "คราส",
+    "power": 5.5,
+    "effect": "aoe",
+    "cd": 12,
+    "mana": 70
+  },
+  {
+    "id": 16,
+    "name": "Mend",
+    "thai": "ฟื้นฟู",
+    "power": 3.4,
+    "effect": "heal",
+    "cd": 5,
+    "mana": 18
+  },
+  {
+    "id": 17,
+    "name": "Purify",
+    "thai": "ชำระล้าง",
+    "power": 1.7,
+    "effect": "cleanse",
+    "cd": 7,
+    "mana": 22
+  },
+  {
+    "id": 18,
+    "name": "Blessing",
+    "thai": "พร",
+    "power": 2.1,
+    "effect": "shield",
+    "cd": 9,
+    "mana": 25
+  },
+  {
+    "id": 19,
+    "name": "Second Dawn",
+    "thai": "รุ่งอรุณใหม่",
+    "power": 4,
+    "effect": "revive",
+    "cd": 12,
+    "mana": 70
+  },
+  {
+    "id": 20,
+    "name": "Wisp",
+    "thai": "ภูต",
+    "power": 1.6,
+    "effect": "summon",
+    "cd": 5,
+    "mana": 18
+  },
+  {
+    "id": 21,
+    "name": "Spellbreak",
+    "thai": "ลบเวท",
+    "power": 2,
+    "effect": "silence",
+    "cd": 7,
+    "mana": 22
+  },
+  {
+    "id": 22,
+    "name": "Radiance",
+    "thai": "แสงสว่าง",
+    "power": 1.5,
+    "effect": "cleanse",
+    "cd": 9,
+    "mana": 25
+  },
+  {
+    "id": 23,
+    "name": "Astral Rift",
+    "thai": "รอยแยกดารา",
+    "power": 5.1,
+    "effect": "aoe",
+    "cd": 12,
+    "mana": 70
+  }
+]

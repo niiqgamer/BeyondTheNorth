@@ -1,0 +1,250 @@
+[
+  {
+    "id": 0,
+    "name": "Thornwood Gate",
+    "thai": "ประตูป่าหนาม",
+    "x": 11,
+    "y": 70,
+    "waves": [
+      [0, 1],
+      [0, 1, 2]
+    ],
+    "env": "forest",
+    "cost": 4,
+    "scale": 1,
+    "power": 4200,
+    "loot": {
+      "gold": 460,
+      "xp": 55,
+      "crystal": 120,
+      "ore": 3,
+      "drop": 1
+    },
+    "dialogue": [
+      "The bells of Sunspire have fallen silent. Follow the thorn trail to find the missing watch.",
+      "ระฆังสุริยันเงียบลง จงตามรอยหนามไปหาทหารยามที่หายตัวไป"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Glimmerbrook",
+    "thai": "ธารระยิบ",
+    "x": 22,
+    "y": 54,
+    "waves": [
+      [1, 1, 0],
+      [2, 0, 2]
+    ],
+    "env": "forest",
+    "cost": 4,
+    "scale": 1.15,
+    "power": 4880,
+    "loot": {
+      "gold": 550,
+      "xp": 66,
+      "crystal": 130,
+      "ore": 3,
+      "drop": 1
+    },
+    "dialogue": [
+      "Tracks vanish at the water. If the hunters crossed here, they have changed.",
+      "รอยเท้าหายไปที่ลำธาร หากพรานข้ามมาที่นี่ พวกเขาคงเปลี่ยนไปแล้ว"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Pilgrim’s Rest",
+    "thai": "ที่พักผู้แสวงบุญ",
+    "x": 34,
+    "y": 68,
+    "waves": [
+      [3, 1, 2],
+      [3, 3, 2]
+    ],
+    "env": "forest",
+    "cost": 4,
+    "scale": 1.36,
+    "power": 5560,
+    "loot": {
+      "gold": 640,
+      "xp": 77,
+      "crystal": 140,
+      "ore": 4,
+      "drop": 1
+    },
+    "dialogue": ["The old ward stones are waking. Keep close.", "ศิลาอารักษ์กำลังตื่น อย่าแยกจากกัน"]
+  },
+  {
+    "id": 3,
+    "name": "The Wild Court",
+    "thai": "ลานพงไพร",
+    "x": 44,
+    "y": 49,
+    "waves": [
+      [0, 3, 2],
+      [3, 2, 0, 1]
+    ],
+    "env": "forest",
+    "cost": 5,
+    "scale": 1.6,
+    "power": 6240,
+    "loot": {
+      "gold": 730,
+      "xp": 88,
+      "crystal": 150,
+      "ore": 4,
+      "drop": 1
+    },
+    "dialogue": ["The forest has a king. Even the wind bows to him.", "ผืนป่านี้มีราชา แม้แต่ลมยังยอมสยบ"]
+  },
+  {
+    "id": 4,
+    "name": "Heart of Thorns",
+    "thai": "หัวใจพฤกษา",
+    "x": 32,
+    "y": 30,
+    "waves": [
+      [3, 2, 2],
+      [6, 0]
+    ],
+    "env": "forest",
+    "cost": 5,
+    "scale": 1.65,
+    "power": 6920,
+    "loot": {
+      "gold": 820,
+      "xp": 99,
+      "crystal": 160,
+      "ore": 5,
+      "drop": 1
+    },
+    "dialogue": [
+      "That wyrm guards the last road north. Free it from the crown’s spell!",
+      "มังกรเฝ้าเส้นทางสุดท้ายไปทางเหนือ จงทำลายคำสาปของมงกุฎ"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Veil Crossing",
+    "thai": "ทางข้ามม่านหมอก",
+    "x": 54,
+    "y": 34,
+    "waves": [
+      [5, 2, 3],
+      [4, 5, 1, 2]
+    ],
+    "env": "abbey",
+    "cost": 5,
+    "scale": 1.95,
+    "power": 7600,
+    "loot": {
+      "gold": 910,
+      "xp": 110,
+      "crystal": 170,
+      "ore": 5,
+      "drop": 1
+    },
+    "dialogue": [
+      "The Hollow Court has stolen the dawn. The abbey will show us how.",
+      "ราชสำนักกลวงขโมยรุ่งอรุณ วิหารจะชี้หนทางให้เรา"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Moonfall Abbey",
+    "thai": "วิหารจันทรา",
+    "x": 60,
+    "y": 54,
+    "waves": [
+      [4, 1, 2],
+      [4, 3, 5, 2]
+    ],
+    "env": "abbey",
+    "cost": 6,
+    "scale": 2.2,
+    "power": 8280,
+    "loot": {
+      "gold": 1000,
+      "xp": 121,
+      "crystal": 180,
+      "ore": 6,
+      "drop": 1
+    },
+    "dialogue": ["The mirrors remember every pilgrim lost to this place.", "กระจกจำผู้แสวงบุญทุกคนที่หายไปที่นี่"]
+  },
+  {
+    "id": 7,
+    "name": "Hollow Choir",
+    "thai": "คณะประสานเสียง",
+    "x": 72,
+    "y": 66,
+    "waves": [
+      [5, 4, 5],
+      [4, 4, 5, 5]
+    ],
+    "env": "abbey",
+    "cost": 6,
+    "scale": 2.5,
+    "power": 8960,
+    "loot": {
+      "gold": 1090,
+      "xp": 132,
+      "crystal": 190,
+      "ore": 6,
+      "drop": 1
+    },
+    "dialogue": ["That song… those are the voices of our watch.", "เพลงนั้น… คือเสียงทหารยามของเรา"]
+  },
+  {
+    "id": 8,
+    "name": "The Broken Spire",
+    "thai": "ยอดหอคอยหัก",
+    "x": 80,
+    "y": 45,
+    "waves": [
+      [4, 4, 2, 5],
+      [5, 4, 4, 5]
+    ],
+    "env": "abbey",
+    "cost": 6,
+    "scale": 2.8,
+    "power": 9640,
+    "loot": {
+      "gold": 1180,
+      "xp": 143,
+      "crystal": 200,
+      "ore": 7,
+      "drop": 1
+    },
+    "dialogue": [
+      "One more flight of stairs. I can hear the bells beyond the veil.",
+      "อีกเพียงชั้นเดียว ข้าได้ยินระฆังหลังม่านหมอก"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Crown of Cinders",
+    "thai": "มงกุฎเถ้าถ่าน",
+    "x": 76,
+    "y": 22,
+    "waves": [
+      [4, 4, 5],
+      [7, 5, 4]
+    ],
+    "env": "abbey",
+    "cost": 7,
+    "scale": 3,
+    "power": 10320,
+    "loot": {
+      "gold": 1270,
+      "xp": 154,
+      "crystal": 210,
+      "ore": 7,
+      "drop": 1
+    },
+    "dialogue": [
+      "Break the crown before the last star fades, and dawn will return.",
+      "ทำลายมงกุฎก่อนดาวดวงสุดท้ายดับ แล้วรุ่งอรุณจะกลับมา"
+    ]
+  }
+]

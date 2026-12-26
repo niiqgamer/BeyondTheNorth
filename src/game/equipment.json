@@ -1,0 +1,272 @@
+[
+  {
+    "id": 0,
+    "set": 0,
+    "slot": 0,
+    "icon": 0,
+    "jobs": [0, 1],
+    "stat": "atk",
+    "base": 24
+  },
+  {
+    "id": 1,
+    "set": 0,
+    "slot": 2,
+    "icon": 2,
+    "jobs": [],
+    "stat": "def",
+    "base": 16
+  },
+  {
+    "id": 2,
+    "set": 0,
+    "slot": 3,
+    "icon": 3,
+    "jobs": [],
+    "stat": "hp",
+    "base": 185
+  },
+  {
+    "id": 3,
+    "set": 0,
+    "slot": 4,
+    "icon": 4,
+    "jobs": [],
+    "stat": "atk",
+    "base": 17
+  },
+  {
+    "id": 4,
+    "set": 0,
+    "slot": 5,
+    "icon": 5,
+    "jobs": [],
+    "stat": "hp",
+    "base": 150
+  },
+  {
+    "id": 5,
+    "set": 0,
+    "slot": 6,
+    "icon": 6,
+    "jobs": [],
+    "stat": "hp",
+    "base": 166
+  },
+  {
+    "id": 6,
+    "set": 1,
+    "slot": 0,
+    "icon": 11,
+    "jobs": [4, 5],
+    "stat": "atk",
+    "base": 24
+  },
+  {
+    "id": 7,
+    "set": 1,
+    "slot": 1,
+    "icon": 1,
+    "jobs": [],
+    "stat": "def",
+    "base": 19
+  },
+  {
+    "id": 8,
+    "set": 1,
+    "slot": 3,
+    "icon": 3,
+    "jobs": [],
+    "stat": "hp",
+    "base": 185
+  },
+  {
+    "id": 9,
+    "set": 1,
+    "slot": 5,
+    "icon": 5,
+    "jobs": [],
+    "stat": "hp",
+    "base": 150
+  },
+  {
+    "id": 10,
+    "set": 1,
+    "slot": 7,
+    "icon": 7,
+    "jobs": [],
+    "stat": "atk",
+    "base": 16
+  },
+  {
+    "id": 11,
+    "set": 1,
+    "slot": 8,
+    "icon": 8,
+    "jobs": [],
+    "stat": "def",
+    "base": 15
+  },
+  {
+    "id": 12,
+    "set": 2,
+    "slot": 0,
+    "icon": 0,
+    "jobs": [0, 1],
+    "stat": "atk",
+    "base": 24
+  },
+  {
+    "id": 13,
+    "set": 2,
+    "slot": 1,
+    "icon": 1,
+    "jobs": [],
+    "stat": "def",
+    "base": 19
+  },
+  {
+    "id": 14,
+    "set": 2,
+    "slot": 2,
+    "icon": 2,
+    "jobs": [],
+    "stat": "def",
+    "base": 16
+  },
+  {
+    "id": 15,
+    "set": 2,
+    "slot": 4,
+    "icon": 4,
+    "jobs": [],
+    "stat": "atk",
+    "base": 17
+  },
+  {
+    "id": 16,
+    "set": 2,
+    "slot": 6,
+    "icon": 6,
+    "jobs": [],
+    "stat": "hp",
+    "base": 166
+  },
+  {
+    "id": 17,
+    "set": 2,
+    "slot": 7,
+    "icon": 7,
+    "jobs": [],
+    "stat": "atk",
+    "base": 16
+  },
+  {
+    "id": 18,
+    "set": 3,
+    "slot": 0,
+    "icon": 10,
+    "jobs": [2],
+    "stat": "atk",
+    "base": 24
+  },
+  {
+    "id": 19,
+    "set": 3,
+    "slot": 1,
+    "icon": 1,
+    "jobs": [],
+    "stat": "def",
+    "base": 19
+  },
+  {
+    "id": 20,
+    "set": 3,
+    "slot": 3,
+    "icon": 3,
+    "jobs": [],
+    "stat": "hp",
+    "base": 185
+  },
+  {
+    "id": 21,
+    "set": 3,
+    "slot": 4,
+    "icon": 4,
+    "jobs": [],
+    "stat": "atk",
+    "base": 17
+  },
+  {
+    "id": 22,
+    "set": 3,
+    "slot": 5,
+    "icon": 5,
+    "jobs": [],
+    "stat": "hp",
+    "base": 150
+  },
+  {
+    "id": 23,
+    "set": 3,
+    "slot": 8,
+    "icon": 8,
+    "jobs": [],
+    "stat": "def",
+    "base": 15
+  },
+  {
+    "id": 24,
+    "set": 4,
+    "slot": 0,
+    "icon": 9,
+    "jobs": [3, 5],
+    "stat": "atk",
+    "base": 24
+  },
+  {
+    "id": 25,
+    "set": 4,
+    "slot": 2,
+    "icon": 2,
+    "jobs": [],
+    "stat": "def",
+    "base": 16
+  },
+  {
+    "id": 26,
+    "set": 4,
+    "slot": 3,
+    "icon": 3,
+    "jobs": [],
+    "stat": "hp",
+    "base": 185
+  },
+  {
+    "id": 27,
+    "set": 4,
+    "slot": 6,
+    "icon": 6,
+    "jobs": [],
+    "stat": "hp",
+    "base": 166
+  },
+  {
+    "id": 28,
+    "set": 4,
+    "slot": 7,
+    "icon": 7,
+    "jobs": [],
+    "stat": "atk",
+    "base": 16
+  },
+  {
+    "id": 29,
+    "set": 4,
+    "slot": 8,
+    "icon": 8,
+    "jobs": [],
+    "stat": "def",
+    "base": 15
+  }
+]

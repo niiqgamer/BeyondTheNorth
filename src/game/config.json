@@ -1,0 +1,319 @@
+{
+  "initial": {
+    "gold": 24850,
+    "crystal": 1680,
+    "energy": 120,
+    "bag": [12, 20, 4, 5, 4, 3, 3, 7, 1, 4]
+  },
+  "regenSeconds": 180,
+  "maxEnergy": 120,
+  "party": [0, 9, 7, 6, 8],
+  "starter": 11,
+  "slots": [
+    "Sword",
+    "Shield",
+    "Helm",
+    "Mail",
+    "Gloves",
+    "Boots",
+    "Pendant",
+    "Ring",
+    "Relic",
+    "Staff",
+    "Bow",
+    "Wand"
+  ],
+  "slotsThai": [
+    "ดาบ",
+    "โล่",
+    "หมวก",
+    "เกราะ",
+    "ถุงมือ",
+    "รองเท้า",
+    "จี้",
+    "แหวน",
+    "วัตถุโบราณ",
+    "คทา",
+    "ธนู",
+    "ไม้กายสิทธิ์"
+  ],
+  "elements": ["Fire", "Water", "Earth", "Wind", "Lightning", "Light", "Dark", "Astral"],
+  "elementsThai": ["ไฟ", "น้ำ", "ดิน", "ลม", "สายฟ้า", "แสง", "มืด", "ดารา"],
+  "beats": [3, 0, 4, 2, 1, 6, 5, 6],
+  "factions": ["Sunspire", "Ember Pact", "Thornmere", "Night Court"],
+  "rarity": ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Celestial"],
+  "rarityThai": ["ทั่วไป", "ไม่ธรรมดา", "หายาก", "มหากาพย์", "ตำนาน", "เทพนิยาย", "สวรรค์"],
+  "colors": ["#efede2", "#8deab4", "#82caff", "#d59cff", "#ffcd68", "#ff937c", "#86f4f1"],
+  "banners": [
+    {
+      "name": "Astral Descent",
+      "thai": "ดาราจุติ",
+      "featured": 17,
+      "cost": 100,
+      "weights": [7, 7, 9, 9, 8, 9, 8, 10, 6, 6, 6, 15]
+    },
+    {
+      "name": "Scarlet Oath",
+      "thai": "สัตย์สีชาด",
+      "featured": 10,
+      "cost": 80,
+      "weights": [8, 8, 8, 8, 20, 9, 9, 9, 7, 7, 5, 1]
+    }
+  ],
+  "pity": 10,
+  "duplicates": 10,
+  "craft": 30,
+  "levelXP": 100,
+  "xpGrowth": 24,
+  "levelCap": 10,
+  "levelGain": 0.1,
+  "upgrade": {
+    "level": 150,
+    "enhance": 240,
+    "ascend": 1200,
+    "awaken": 2500,
+    "limit": 1500,
+    "skill": 320,
+    "refine": 180,
+    "socket": 300,
+    "reroll": 150,
+    "forge": 400
+  },
+  "defenseK": 210,
+  "advantage": 1.24,
+  "critical": 1.65,
+  "critChance": 0.12,
+  "evasion": 0.04,
+  "frontDefense": 1.23,
+  "backAttack": 1.1,
+  "difficulty": [1, 2, 3.5, 5],
+  "limit": 120,
+  "sets": [
+    {
+      "id": 0,
+      "name": "Dawn",
+      "thai": "อรุณ",
+      "bonus": "atk"
+    },
+    {
+      "id": 1,
+      "name": "Tide",
+      "thai": "วารี",
+      "bonus": "hp"
+    },
+    {
+      "id": 2,
+      "name": "Ash",
+      "thai": "เถ้า",
+      "bonus": "def"
+    },
+    {
+      "id": 3,
+      "name": "Vale",
+      "thai": "หุบผา",
+      "bonus": "crit"
+    },
+    {
+      "id": 4,
+      "name": "Star",
+      "thai": "ดารา",
+      "bonus": "sustain"
+    }
+  ],
+  "goods": [
+    {
+      "id": 0,
+      "name": "Tonic",
+      "icon": 0,
+      "thai": "น้ำยา"
+    },
+    {
+      "id": 1,
+      "name": "Ore",
+      "icon": 1,
+      "thai": "แร่"
+    },
+    {
+      "id": 2,
+      "name": "Star shards",
+      "icon": 2,
+      "thai": "เศษดาว"
+    },
+    {
+      "id": 3,
+      "name": "Sunrose",
+      "icon": 3,
+      "thai": "กุหลาบ"
+    },
+    {
+      "id": 4,
+      "name": "Gem",
+      "icon": 4,
+      "thai": "อัญมณี"
+    },
+    {
+      "id": 5,
+      "name": "Silk",
+      "icon": 5,
+      "thai": "ผ้าไหม"
+    },
+    {
+      "id": 6,
+      "name": "Embers",
+      "icon": 6,
+      "thai": "สะเก็ดไฟ"
+    },
+    {
+      "id": 7,
+      "name": "Skill ink",
+      "icon": 7,
+      "thai": "หมึกทักษะ"
+    },
+    {
+      "id": 8,
+      "name": "Sigil",
+      "icon": 8,
+      "thai": "ตรา"
+    },
+    {
+      "id": 9,
+      "name": "Bread",
+      "icon": 9,
+      "thai": "ขนมปัง"
+    }
+  ],
+  "shop": [
+    {
+      "item": 0,
+      "qty": 4,
+      "gold": 480
+    },
+    {
+      "item": 1,
+      "qty": 10,
+      "gold": 700
+    },
+    {
+      "item": 2,
+      "qty": 2,
+      "gold": 1100
+    },
+    {
+      "item": 3,
+      "qty": 5,
+      "gold": 800
+    },
+    {
+      "item": 4,
+      "qty": 1,
+      "gold": 520
+    },
+    {
+      "item": 5,
+      "qty": 2,
+      "gold": 450
+    },
+    {
+      "item": 6,
+      "qty": 2,
+      "gold": 480
+    },
+    {
+      "item": 7,
+      "qty": 5,
+      "gold": 500
+    },
+    {
+      "item": 9,
+      "qty": 1,
+      "gold": 350
+    }
+  ],
+  "quests": [
+    {
+      "id": 0,
+      "name": "Return to the sanctuary",
+      "thai": "กลับสู่วิหาร",
+      "metric": "login",
+      "goal": 1,
+      "crystal": 100,
+      "gold": 500,
+      "period": "daily"
+    },
+    {
+      "id": 1,
+      "name": "Win 3 battles",
+      "thai": "ชนะ 3 ครั้ง",
+      "metric": "wins",
+      "goal": 3,
+      "crystal": 180,
+      "gold": 600,
+      "period": "daily"
+    },
+    {
+      "id": 2,
+      "name": "Train a hero",
+      "thai": "ฝึกฝนวีรชน",
+      "metric": "train",
+      "goal": 1,
+      "crystal": 80,
+      "gold": 500,
+      "period": "daily"
+    },
+    {
+      "id": 3,
+      "name": "Summon 5 heroes",
+      "thai": "อัญเชิญ 5 ครั้ง",
+      "metric": "summon",
+      "goal": 5,
+      "crystal": 250,
+      "gold": 1000,
+      "period": "weekly"
+    },
+    {
+      "id": 4,
+      "name": "Win 10 battles",
+      "thai": "ชนะ 10 ครั้ง",
+      "metric": "wins",
+      "goal": 10,
+      "crystal": 500,
+      "gold": 2500,
+      "period": "weekly"
+    },
+    {
+      "id": 5,
+      "name": "Defeat the Verdant Wyrm",
+      "thai": "พิชิตมังกรไพร",
+      "metric": "stage",
+      "goal": 5,
+      "crystal": 400,
+      "gold": 1500,
+      "period": "story"
+    },
+    {
+      "id": 6,
+      "name": "Reclaim the crown",
+      "thai": "ชิงมงกุฎคืน",
+      "metric": "stage",
+      "goal": 10,
+      "crystal": 1000,
+      "gold": 5000,
+      "period": "story"
+    }
+  ],
+  "raidFragments": 5,
+  "economy": {
+    "bossShards": 2,
+    "repeatCrystals": 20,
+    "towerCrystals": 100,
+    "bread": 20,
+    "treasury": 1500,
+    "mine": 10,
+    "guildMarks": 5,
+    "expeditionSeconds": 60,
+    "sigilMarks": 5
+  },
+  "factionsThai": ["ยอดสุริยัน", "พันธสัญญาเพลิง", "ธอร์นเมียร์", "ราชสำนักราตรี"],
+  "gearRarity": ["Normal", "Magic", "Rare", "Epic", "Legendary", "Mythic", "Relic"],
+  "gearRarityThai": ["ปกติ", "เวทมนตร์", "หายาก", "มหากาพย์", "ตำนาน", "เทพนิยาย", "วัตถุศักดิ์สิทธิ์"]
+}

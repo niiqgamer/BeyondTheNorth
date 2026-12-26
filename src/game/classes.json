@@ -1,0 +1,122 @@
+[
+  {
+    "id": 0,
+    "name": "Guardian",
+    "thai": "ผู้พิทักษ์",
+    "hp": 1450,
+    "atk": 86,
+    "def": 105,
+    "interval": 1.7,
+    "ranged": 0,
+    "path1": "Vanguard",
+    "path2": "Bulwark",
+    "skills": [0, 1, 2, 3],
+    "passive": "Guard · Take 10% less damage",
+    "passiveThai": "ป้องกัน · ลดความเสียหาย 10%",
+    "trait": {
+      "reduction": 0.1
+    },
+    "icons": [1, 3, 0, 8],
+    "pathThai": ["ทัพหน้า", "ปราการ"]
+  },
+  {
+    "id": 1,
+    "name": "Bladefighter",
+    "thai": "นักดาบ",
+    "hp": 1070,
+    "atk": 118,
+    "def": 67,
+    "interval": 1.4,
+    "ranged": 0,
+    "path1": "Duelist",
+    "path2": "Ravager",
+    "skills": [4, 5, 6, 7],
+    "passive": "Precision · +6% critical chance",
+    "passiveThai": "แม่นยำ · โอกาสคริติคอล +6%",
+    "trait": {
+      "critical": 0.06
+    },
+    "icons": [0, 15, 4, 13],
+    "pathThai": ["นักประลอง", "ผู้ทำลาย"]
+  },
+  {
+    "id": 2,
+    "name": "Marksman",
+    "thai": "นักแม่นธนู",
+    "hp": 860,
+    "atk": 109,
+    "def": 48,
+    "interval": 1.27,
+    "ranged": 1,
+    "path1": "Deadeye",
+    "path2": "Hunter",
+    "skills": [8, 9, 10, 11],
+    "passive": "Pierce · Ignore 18% DEF",
+    "passiveThai": "เจาะเกราะ · ข้าม DEF 18%",
+    "trait": {
+      "penetration": 0.18
+    },
+    "icons": [10, 14, 12, 8],
+    "pathThai": ["ตาเหยี่ยว", "นักล่า"]
+  },
+  {
+    "id": 3,
+    "name": "Arcanist",
+    "thai": "จอมเวท",
+    "hp": 820,
+    "atk": 127,
+    "def": 43,
+    "interval": 1.8,
+    "ranged": 1,
+    "path1": "Tempest",
+    "path2": "Invoker",
+    "skills": [12, 13, 14, 15],
+    "passive": "Focus · +5% magic attack",
+    "passiveThai": "สมาธิ · พลังเวท +5%",
+    "trait": {
+      "magic": 0.05
+    },
+    "icons": [14, 9, 15, 8],
+    "pathThai": ["พายุ", "ผู้ร่ายเวท"]
+  },
+  {
+    "id": 4,
+    "name": "Oracle",
+    "thai": "ผู้พยากรณ์",
+    "hp": 890,
+    "atk": 98,
+    "def": 56,
+    "interval": 1.65,
+    "ranged": 1,
+    "path1": "Bishop",
+    "path2": "Lifewarden",
+    "skills": [16, 17, 18, 19],
+    "passive": "Mercy · +25% healing",
+    "passiveThai": "เมตตา · รักษา +25%",
+    "trait": {
+      "heal": 0.25
+    },
+    "icons": [12, 15, 11, 8],
+    "pathThai": ["สังฆราช", "ผู้รักษาชีวิต"]
+  },
+  {
+    "id": 5,
+    "name": "Summoner",
+    "thai": "ผู้อัญเชิญ",
+    "hp": 930,
+    "atk": 110,
+    "def": 50,
+    "interval": 1.55,
+    "ranged": 1,
+    "path1": "Spiritcaller",
+    "path2": "Binder",
+    "skills": [20, 21, 22, 23],
+    "passive": "Spirit pact · Recover 2 more MP per second",
+    "passiveThai": "สัญญาภูต · ฟื้น MP เพิ่ม 2 ต่อวินาที",
+    "trait": {
+      "mana": 2
+    },
+    "icons": [14, 9, 6, 8],
+    "pathThai": ["ผู้เรียกภูต", "ผู้ผูกวิญญาณ"]
+  }
+]

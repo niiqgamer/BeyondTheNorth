@@ -1,0 +1,104 @@
+{
+  "stun": {
+    "duration": 1.4,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "burn": {
+    "duration": 5,
+    "stacks": 3,
+    "positive": false,
+    "periodic": true
+  },
+  "poison": {
+    "duration": 7,
+    "stacks": 3,
+    "positive": false,
+    "periodic": true
+  },
+  "expose": {
+    "duration": 5,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "freeze": {
+    "duration": 2,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "silence": {
+    "duration": 5,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "taunt": {
+    "duration": 4,
+    "stacks": 1,
+    "positive": true,
+    "periodic": false
+  },
+  "summon": {
+    "duration": 7,
+    "stacks": 1,
+    "positive": true,
+    "periodic": true
+  },
+  "regen": {
+    "duration": 5,
+    "stacks": 1,
+    "positive": true,
+    "periodic": true
+  },
+  "immunity": {
+    "duration": 3,
+    "stacks": 1,
+    "positive": true,
+    "periodic": false
+  },
+  "slow": {
+    "duration": 4,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "bleed": {
+    "duration": 4,
+    "stacks": 3,
+    "positive": false,
+    "periodic": true
+  },
+  "fear": {
+    "duration": 2,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "sleep": {
+    "duration": 2,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "blind": {
+    "duration": 4,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "confusion": {
+    "duration": 3,
+    "stacks": 1,
+    "positive": false,
+    "periodic": false
+  },
+  "invulnerable": {
+    "duration": 2,
+    "stacks": 1,
+    "positive": true,
+    "periodic": false
+  }
+}
