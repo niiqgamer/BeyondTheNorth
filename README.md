@@ -1,15 +1,22 @@
 # Beyond the North · Crown of Dawn
 
+**[เล่นเกมในเบราว์เซอร์ · Play Beyond the North](https://niiqgamer.github.io/BeyondTheNorth/)**
+
 A single-player, landscape browser RPG. Lead a company of five from Sunspire to the Hollow Court. The portrait at the top left changes your class, name and color palette. Choose **Formation** to change positions, then **Adventure → Start battle**. You start with a complete party, supplies and a spare companion. Gear starts in the inventory.
 
 ## เริ่มเล่น
 
-เปิดไฟล์ `Beyond-the-North.html` ในเบราว์เซอร์ เกมจะใช้ภาษาไทยเมื่อเบราว์เซอร์ใช้ภาษาไทย หากเมนูเป็นภาษาอังกฤษให้กดรูปเฟืองมุมขวาบน เลือก **ไทย** แล้วกลับหน้าหลัก หากต้องการเปลี่ยนอาชีพ ให้แตะรูปตัวละครมุมซ้ายบน เลือกอาชีพแล้วกด **บันทึกโปรไฟล์** จากนั้นกด **จัดทีม → ผจญภัย → เริ่มต่อสู้**
+- **เล่นบนเว็บ** เปิด [หน้าเกม](https://niiqgamer.github.io/BeyondTheNorth/) โดยตรง หากยังเห็นหน้าเดิม ให้กด Ctrl + Shift + R หรือ Cmd + Shift + R
+- **ดาวน์โหลดจาก GitHub** เลือก **Code → Download ZIP** แตกไฟล์ทั้งหมด แล้วเปิด `index.html` ในโฟลเดอร์ที่มี `play` และ `public` อยู่ด้วย เปิดด้วย Chrome หรือ Edge ได้เลย
+- **ไฟล์เดี่ยว** หากได้รับ `Beyond-the-North.html` ให้บันทึกไฟล์ลงเครื่องก่อน จากนั้นเปิดในเว็บเบราว์เซอร์ หน้าพรีวิวในแอปบางตัวไม่อนุญาตให้รันเกม
+
+เกมจะใช้ภาษาไทยเมื่อเบราว์เซอร์ใช้ภาษาไทย หากเมนูเป็นภาษาอังกฤษให้กดรูปเฟืองมุมขวาบน เลือก **ไทย** แล้วกลับหน้าหลัก หากต้องการเปลี่ยนอาชีพ ให้แตะรูปตัวละครมุมซ้ายบน เลือกอาชีพแล้วกด **บันทึกโปรไฟล์** จากนั้นกด **จัดทีม → ผจญภัย → เริ่มต่อสู้**
 
 หลังชนะ ให้เปิด **อุปกรณ์** เพื่อสวมใส่และตีบวก หรือเปิด **วีรชน** เพื่อเพิ่มเลเวล ใช้ **ตั้งค่า → สำรองเซฟ** ก่อนย้ายไฟล์เกม ล้างข้อมูลเบราว์เซอร์ หรือเปลี่ยนอุปกรณ์ แล้วกด **นำเข้าเซฟ** บนอุปกรณ์ใหม่
 
 ## Play
 
+- [Play on GitHub Pages](https://niiqgamer.github.io/BeyondTheNorth/) or extract the complete repository ZIP and open the top-level `index.html` alongside `play/` and `public/`. The GitHub file viewer shows source code.
 - Open the standalone HTML in a recent desktop browser with JavaScript enabled. All images, fonts, audio and scripts are included. If local HTML execution is restricted, serve the production build over HTTP.
 - Tap a portrait during combat to select a skill bar. Select an enemy or ally on the field to direct attacks or healing. Tap the same target to clear it. Auto skills and automatic ultimates are independent. Pause to retreat. Replays in **Settings → Battles** grant no rewards.
 - Each campaign win grants account and party XP, equipment and materials. Use **Heroes → Train**, **Skills** and **Equipment → Refine** before the later stages. Claim login and milestone rewards in **Quests**. **Events** has a one-time gift.
@@ -25,11 +32,16 @@ npm ci
 npm run dev -- --host 0.0.0.0 --port 3000
 ```
 
-For a production web build run `npm run build`. Serve the resulting `dist/` directory at the root of a static site. Use `npm run preview -- --port 4190` for a local check. Run `npm run standalone` after the web build to create `dist/Beyond-the-North.html`. Building the web version again clears that directory.
+## Builds
+
+- GitHub Pages serves the root of `main`. Run `npm run pages` after changing the app and commit the generated `play/game.js` and `play/game.css` alongside the sources. The root HTML uses that bundle and the files in `public/`. The Vite dev server uses the source entry for live updates.
+- Run `npm run build` to produce a web-only build in `dist/`. Serve it over HTTP at the root or in a subfolder with a trailing slash. Use `npm run preview -- --port 4190` to test locally.
+- Run `npm run standalone` to create a single offline file at `dist/Beyond-the-North.html`. Building the web version again clears that directory. Opening local files uses Canvas 2D to avoid WebGL texture restrictions. The online build uses WebGL when available.
 
 ## Tests and authoring
 
 - `npm test` runs seeded simulation, campaign, reward, gear, account, save, migration and content checks.
+- `npm run test:launch` after `npm run pages` and `npm run standalone` checks the Thai lobby, summoning and combat under the GitHub Pages subpath and in an offline document without storage. It starts its own temporary server.
 - `npm run test:browser` uses Playwright and a running server at http://localhost:3000. Set `CHROMIUM` to a Chromium executable if it is outside /usr/bin. Set `GAME_URL` to change the target. For a standalone check use `GAME_URL=http://localhost:4190/Beyond-the-North.html npm run test:browser`. This check blocks secondary network requests.
 - `npm run test:controls` uses the same Playwright settings with WebGL disabled. It covers switching profiles, changing palette, targeting, manual skills, retreat, automatic repeats and tower progression.
 - The development build adds **Settings → Battle sandbox**, with team simulation, a combat log, JSON export and pose preview. Keep that server private. The production build excludes this entry and module.

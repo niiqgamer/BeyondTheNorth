@@ -1,6 +1,6 @@
 import { type Battle, type Unit, type Action } from './battle'
 import { J, S, E, maps } from './data'
-import art from './manifest.json'
+import { art } from './assets'
 import { sound } from './audio'
 import type { Application, Sprite, Texture } from 'pixi.js'
 
@@ -86,7 +86,8 @@ export class Scene {
       }),
     )
     if (this.dead) return
-    const webgl = document.createElement('canvas').getContext('webgl2')
+    // Local file images can be drawn on Canvas but browsers restrict WebGL texture uploads.
+    const webgl = location.protocol !== 'file:' && document.createElement('canvas').getContext('webgl2')
     if (webgl) {
       webgl.getExtension('WEBGL_lose_context')?.loseContext()
       const { Application, Sprite, Texture } = await import('pixi.js')

@@ -1,6 +1,6 @@
 # Architecture
 
-React owns navigation, presentation and a current account snapshot. The TypeScript combat engine runs without a browser or React. Vite builds a regular web app and a separate script creates a single HTML package.
+React owns navigation, presentation and a current account snapshot. The TypeScript combat engine runs without a browser or React. Vite serves the source entry and builds the standard web package. The repository's index.html loads a prebuilt classic script and CSS from play/ so GitHub Pages and extracted archives can run without Vite. scripts/standalone.mjs builds that bundle or embeds it with all media in a standalone document.
 
 ## Boundaries
 
@@ -12,6 +12,7 @@ React owns navigation, presentation and a current account snapshot. The TypeScri
 | src/game/data.ts | Seed validation and deterministic 32-bit random generator |
 | src/game/battle.ts | Snapshot, targeting, skill scheduling, effects, replay commands and result |
 | src/game/scene.ts | WebGL sprite pool, motion, effects, damage labels and Canvas 2D fallback |
+| src/game/assets.ts | Resolve audio and art from the page directory, repository public directory or embedded data URLs |
 | src/game/audio.ts | First-gesture unlock, track selection, visibility and sound effect limits |
 | src/game/i18n.ts | Typed interface keys and bilingual content selection |
 | src/ui | Sanctuary, atlas, roster, equipment, recruitment, battle controls and developer tools |

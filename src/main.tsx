@@ -1,7 +1,7 @@
 import { translator } from './game/i18n'
 import { createRoot } from 'react-dom/client'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
-import { fresh, load, persist, regenerate } from './game/account'
+import { newPlayer, load, persist, regenerate } from './game/account'
 import { enter, type RecordInput } from './game/battle'
 import { configure } from './game/audio'
 import { ctx, type Page, type Context, art } from './ui/common'
@@ -14,6 +14,11 @@ import '@fontsource/inter/latin-500.css'
 import '@fontsource/inter/latin-700.css'
 import '@fontsource/noto-sans-thai/thai-500.css'
 import './style.css'
+// CSS resolves relative URLs from the stylesheet folder, not the page.
+document.documentElement.style.setProperty(
+  '--abbey',
+  'url("' + new URL(art.scenes.abbey, document.baseURI).href + '")',
+)
 const Fight = lazy(() => import('./ui/Fight'))
 const Sandbox = import.meta.env.DEV ? lazy(() => import('./ui/Sandbox')) : null
 function fit() {
@@ -32,7 +37,7 @@ function restore() {
     return load(localStorage)
   } catch {
     broken = true
-    return fresh()
+    return newPlayer()
   }
 }
 function App() {

@@ -1135,7 +1135,7 @@ select {
 .events {
   background:
     linear-gradient(90deg, #3a1b5730, #121326b8 52%, #0f1425e8),
-    url('/art/abbey.webp') center/cover;
+    var(--abbey) center/cover;
 }
 .summondetails {
   width: 690px;

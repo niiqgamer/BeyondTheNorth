@@ -1,7 +1,7 @@
 import type { Save } from './account'
+import { assetUrl } from './assets'
 function url(name: string) {
-  const file = '/audio/' + name + '.mp3'
-  return (window as Window & { BTN_FILES?: Record<string, string> }).BTN_FILES?.[file] ?? file
+  return assetUrl('/audio/' + name + '.mp3')
 }
 let music: HTMLAudioElement | undefined,
   last = '',

@@ -466,14 +466,14 @@ export function settle(a: Save, run: RecordInput, stars: number) {
 }
 
 export const storageKey = 'north.sunspire.v2'
+export function newPlayer() {
+  const player = fresh()
+  player.settings.th = /^th(-|$)/i.test(globalThis.navigator?.language ?? '')
+  return player
+}
 export function load(db: Storage): Save {
   const raw = db.getItem(storageKey)
-  if (!raw) {
-    const player = fresh()
-    player.settings.th = /^th(-|$)/i.test(globalThis.navigator?.language ?? '')
-    return player
-  }
-  return parseSave(raw)
+  return raw ? parseSave(raw) : newPlayer()
 }
 export function parseSave(raw: string): Save {
   const saved = JSON.parse(raw)

@@ -4,7 +4,7 @@ import { ChevronLeft, Home, X, Plus } from 'lucide-react'
 import { C, H, J, S, gear } from '../game/data'
 import { type Save, type Item } from '../game/account'
 import { skillRatio, type RecordInput, type Mode } from '../game/battle'
-import art from '../game/manifest.json'
+import { art } from '../game/assets'
 export { art }
 export type Page =
   | 'lobby'

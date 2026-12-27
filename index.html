@@ -1,1 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121827"><title>Beyond the North · Crown of Dawn</title><link rel="icon" href="/art/i3.webp"><link rel="preload" href="/art/lobby.webp" as="image"></head><body style="margin:0;background:#070a11"><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#121827" />
+    <title>Beyond the North · Crown of Dawn</title>
+    <style>
+      body { margin: 0; background: #070a11; color: #fbe8c2 }
+      #startup { min-height: 100vh; display: grid; place-content: center; padding: 0 1.5rem; text-align: center; font: 18px/1.6 system-ui, sans-serif }
+      #startup strong { font: 32px Georgia, serif; color: #f5d28a }
+      #startup a { color: #9ad9ff }
+      #startup small { max-width: 38rem }
+    </style>
+    <!-- game-entry -->
+    <link rel="icon" href="./public/art/i3.webp" />
+    <link rel="stylesheet" href="./play/game.css" />
+    <script id="game" data-assets="./public" src="./play/game.js" defer></script>
+    <!-- /game-entry -->
+  </head>
+  <body>
+    <div id="root">
+      <div id="startup" role="status">
+        <strong>Beyond the North</strong>
+        <p id="message">กำลังโหลดเกม… · Loading game…</p>
+        <small hidden id="help">
+          กรุณาแตกไฟล์ ZIP ทั้งหมด แล้วเปิด index.html ใน Chrome หรือ Edge<br />
+          Extract the whole ZIP and open index.html in a recent browser.<br />
+          <a href="https://niiqgamer.github.io/BeyondTheNorth/">เล่นบนเว็บ · Play online</a>
+        </small>
+        <noscript>กรุณาเปิด JavaScript ในเบราว์เซอร์ · JavaScript is required.</noscript>
+      </div>
+    </div>
+    <script>
+      function startupError() {
+        var message = document.getElementById('message')
+        if (!message) return
+        message.textContent = 'เปิดเกมไม่ได้ · Unable to start the game'
+        document.getElementById('help').hidden = false
+      }
+      window.addEventListener('error', function (event) {
+        if (event.target === window || event.target.id === 'game') startupError()
+      }, true)
+      window.addEventListener('load', function () { setTimeout(startupError, 5000) })
+    </script>
+    <!-- embedded-game -->
+  </body>
+</html>
