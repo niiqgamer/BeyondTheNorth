@@ -1,9 +1,10 @@
-import { activeSlots } from './combat'
+import { activeSlots, effectKinds, effectScopes, type SkillRow } from './combat'
 import { z } from 'zod'
 import C from './config.json'
 import H from './heroes.json'
 import J from './classes.json'
-import S from './skills.json'
+import skillRows from './skills.json'
+import legacyEffects from './skills.v1.json'
 import E from './enemies.json'
 import maps from './stages.json'
 import gear from './equipment.json'
@@ -11,7 +12,17 @@ import fx from './effects.json'
 import phrases from './localization.json'
 import art from './manifest.json'
 
+const S = skillRows as SkillRow[]
 export { C, H, J, S, E, maps, gear, fx }
+// Bump when a change to combat rules would alter a stored replay.
+export const currentRules = 2
+const firstSkills = S.map((row) => ({
+  ...row,
+  effects:
+    (legacyEffects as Pick<SkillRow, 'id' | 'effects'>[]).find((x) => x.id === row.id)?.effects ??
+    row.effects,
+}))
+export const skillRules = (rules = 1) => (rules < 2 ? firstSkills : S)
 const index = (list: unknown[]) =>
   z
     .int()
@@ -25,6 +36,20 @@ const table = (schema: typeof keyed | z.ZodObject, rows: { id: number }[]) => {
     if (row.id !== i) throw Error('Noncanonical ID ' + row.id)
   })
 }
+const skillEffect = z
+  .strictObject({
+    kind: z.enum(effectKinds),
+    to: z.enum(effectScopes),
+    ratio: pos.optional(),
+    status: z.enum(Object.keys(fx)).optional(),
+    seconds: pos.optional(),
+  })
+  .refine((e) => (e.kind === 'status') === !!e.status, 'Only status effects name a status')
+  .refine((e) => e.status || !e.seconds, 'Only status effects have a duration')
+  .refine(
+    (e) => !e.status || !fx[e.status as keyof typeof fx].periodic || !!e.ratio,
+    'Periodic statuses need a ratio',
+  )
 export function validate() {
   table(
     keyed.extend({
@@ -59,17 +84,9 @@ export function validate() {
       power: pos,
       cd: pos,
       mana: pos,
-      effect: z.enum([
-        ...Object.keys(fx),
-        'aoe',
-        'ward',
-        'snipe',
-        'heal',
-        'cleanse',
-        'revive',
-        'twin',
-        'shield',
-      ]),
+      aim: z.enum(['self', 'weakest', 'revive', 'back', 'foe']),
+      hits: z.int().min(1).max(5).optional(),
+      effects: z.array(skillEffect).min(1),
     }),
     S,
   )

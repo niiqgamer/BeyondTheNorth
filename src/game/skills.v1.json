@@ -1,0 +1,56 @@
+[
+  {
+    "id": 0,
+    "effects": [
+      { "kind": "damage", "to": "target" },
+      { "kind": "status", "status": "stun", "to": "target" }
+    ]
+  },
+  { "id": 1, "effects": [{ "kind": "shield", "to": "target" }] },
+  { "id": 3, "effects": [{ "kind": "shield", "to": "allies" }] },
+  { "id": 4, "effects": [{ "kind": "damage", "to": "target" }] },
+  {
+    "id": 5,
+    "effects": [
+      { "kind": "damage", "to": "target" },
+      { "kind": "status", "status": "burn", "to": "target", "flat": 0.35 }
+    ]
+  },
+  { "id": 7, "effects": [{ "kind": "damage", "to": "foes" }] },
+  { "id": 8, "effects": [{ "kind": "damage", "to": "target" }] },
+  { "id": 9, "effects": [{ "kind": "damage", "to": "foes" }] },
+  { "id": 11, "effects": [{ "kind": "damage", "to": "foes" }] },
+  {
+    "id": 13,
+    "effects": [
+      { "kind": "damage", "to": "target" },
+      { "kind": "status", "status": "freeze", "to": "target" }
+    ]
+  },
+  { "id": 15, "effects": [{ "kind": "damage", "to": "foes" }] },
+  { "id": 16, "effects": [{ "kind": "heal", "to": "target" }] },
+  {
+    "id": 17,
+    "effects": [
+      { "kind": "dispel", "to": "allies" },
+      { "kind": "heal", "to": "allies" }
+    ]
+  },
+  {
+    "id": 19,
+    "effects": [
+      { "kind": "revive", "to": "target" },
+      { "kind": "dispel", "to": "allies" },
+      { "kind": "heal", "to": "allies" }
+    ]
+  },
+  { "id": 20, "effects": [{ "kind": "status", "status": "summon", "to": "self", "ratio": 0.56 }] },
+  {
+    "id": 21,
+    "effects": [
+      { "kind": "damage", "to": "target" },
+      { "kind": "status", "status": "silence", "to": "target" }
+    ]
+  },
+  { "id": 23, "effects": [{ "kind": "damage", "to": "foes" }] }
+]

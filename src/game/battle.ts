@@ -1,4 +1,4 @@
-import { C, E, J, H, S, fx, maps, random } from './data'
+import { C, E, J, H, currentRules, fx, maps, random, skillRules } from './data'
 import { party, stats, unlock, regenerate, type Save } from './account'
 
 import {
@@ -9,6 +9,8 @@ import {
   selectSkill,
   type Cast,
   type Skill,
+  type SkillEffect,
+  type SkillRow,
   type UnitState,
   type CombatConfig,
   type ControlMode,
@@ -23,6 +25,7 @@ export type Command = {
   slot?: number
 }
 export type RecordInput = {
+  rules?: number
   mcId?: number
   config?: CombatConfig
   seed: number
@@ -97,6 +100,7 @@ export function enter(
     return
   a.energy -= s.cost
   return {
+    rules: currentRules,
     mcId: party(a).indexOf(a.lead),
     seed,
     id: ++a.battle,
@@ -110,7 +114,7 @@ export function enter(
     scale: mode === 'tower' ? 1 + a.tower * 0.23 : s.scale * C.difficulty[diff],
   }
 }
-function entity(base: ReturnType<typeof snapshot>[number], id: number, slot: number) {
+function entity(base: ReturnType<typeof snapshot>[number], id: number, slot: number, rows: SkillRow[]) {
   const magic = base.job >= 3,
     trait = J[base.job].trait
   return {
@@ -122,8 +126,8 @@ function entity(base: ReturnType<typeof snapshot>[number], id: number, slot: num
     mp: 24,
     shield: 0,
     enemy: id >= 5,
-    skills: J[base.job].skills.map((id, slot) => makeSkill(slot, S[id].effect, S[id].cd)),
-    basic: makeSkill(-1, 'basic', J[base.job].interval),
+    skills: J[base.job].skills.map((id, slot) => makeSkill(slot, rows[id].cd, rows[id])),
+    basic: makeSkill(-1, J[base.job].interval),
     target: -1,
     threat: 0,
     patk: base.atk * (magic ? 0.64 : 1),
@@ -146,12 +150,14 @@ function entity(base: ReturnType<typeof snapshot>[number], id: number, slot: num
     pending: null as Cast | null,
   }
 }
+const basicEffects: SkillEffect[] = [{ kind: 'damage', to: 'target' }]
 const alive = (u: Unit) => u.hp > 0
 const weakest = (a: Unit[]) => a.slice().sort((x, y) => x.hp / x.max - y.hp / y.max)[0]
 const locked = (u: Unit) => !!(u.effects.freeze || u.effects.sleep || u.effects.fear || u.effects.stun)
 export class Battle {
   readonly hooks = new CombatEmitter()
   readonly mcId: number
+  private readonly rows: SkillRow[]
   get mcMode(): ControlMode {
     return this.auto ? 'AUTO' : 'MANUAL'
   }
@@ -181,8 +187,12 @@ export class Battle {
     this.mcId = run.mcId ?? 0
     this.auto = run.auto
     this.ult = run.ult
-    this.units = run.team.map((u, i) => entity(u, i, i))
+    this.rows = skillRules(run.rules)
+    this.units = run.team.map((u, i) => entity(u, i, i, this.rows))
     this.spawn()
+  }
+  skillRow(u: Unit, slot: number) {
+    return this.rows[J[u.job].skills[slot]]
   }
   trace(s: string) {
     if (this.debug) this.log.push(this.tick + ' ' + s)
@@ -234,6 +244,7 @@ export class Battle {
           },
           5 + i,
           i,
+          this.rows,
         )
       u.next += this.tick
       u.mp = 12
@@ -252,7 +263,7 @@ export class Battle {
       alive(u) &&
       !locked(u) &&
       !skill.cooldown_remaining &&
-      (skill.slot < 0 || (!u.effects.silence && u.mp >= S[J[u.job].skills[skill.slot]].mana))
+      (skill.slot < 0 || (!u.effects.silence && u.mp >= this.skillRow(u, skill.slot).mana))
     )
   }
   ready(u: Unit, slot: number) {
@@ -273,7 +284,7 @@ export class Battle {
       !this.result &&
       this.tick >= this.pauseUntil &&
       u.skills[slot]?.cooldown_remaining <= bufferTicks &&
-      u.mp >= S[J[u.job].skills[slot]].mana &&
+      u.mp >= this.skillRow(u, slot).mana &&
       (this.ready(u, slot) ||
         (u.pending
           ? u.pending.started +
@@ -330,7 +341,7 @@ export class Battle {
     this.events.push({ type, from: u.id, to: v.id, n: Math.round(n), tick: this.tick, slot })
     this.trace(u.name + ' ' + type + ' ' + v.name + ' ' + n + ' HP ' + v.hp)
   }
-  apply(u: Unit, v: Unit, k: Status, power: number) {
+  apply(u: Unit, v: Unit, k: Status, power: number, seconds = fx[k].duration) {
     const f = fx[k]
     if (!f.positive && (v.effects.immunity || this.rng() < v.resist)) {
       this.emit('immune', u, v)
@@ -340,7 +351,8 @@ export class Battle {
       source: u.id,
       power,
       stacks: Math.min(f.stacks, 1 + (v.effects[k]?.stacks || 0)),
-      end: this.tick + f.duration * fps,
+      // A shorter application never cuts an existing one off.
+      end: Math.max(v.effects[k]?.end ?? 0, this.tick + seconds * fps),
     }
     if (locked(v) && alive(v)) {
       v.pending = null
@@ -426,7 +438,7 @@ export class Battle {
     if (!target) return false
     u.next = 0
     if (slot >= 0) {
-      u.mp -= S[J[u.job].skills[slot]].mana
+      u.mp -= this.skillRow(u, slot).mana
       if (!u.enemy) this.metrics.casts++
     }
     skill.cooldown_remaining = Math.round(skill.cooldown * (slot < 0 && u.effects.slow ? 1.6 : 1))
@@ -449,11 +461,10 @@ export class Battle {
     this.transition(u, skill.recovery_time ? 'RECOVERING' : 'IDLE')
   }
   private strike(u: Unit, p: Cast) {
-    const { slot } = p.skill
-    const s = S[J[u.job].skills[slot]],
-      effect = s?.effect || 'basic'
+    const { slot, target_policy } = p.skill
+    const row = slot < 0 ? undefined : this.skillRow(u, slot)
     let v = this.units[p.target]
-    if (!v || (!alive(v) && effect !== 'revive')) v = this.select(u, p.skill.target_policy)!
+    if (!v || (!alive(v) && target_policy !== 'revive')) v = this.select(u, target_policy)!
     if (!v) return
     this.hooks.emit('onHitFrame', {
       tick: this.tick,
@@ -462,40 +473,59 @@ export class Battle {
       slot,
       offset: this.tick - p.started,
     })
-    const ratio = s ? skillRatio(s.power, u.levels[slot], u.awake && slot === signatureSlot) : 1
-    const amount = Math.round(u.atk * ratio)
+    if (!row) u.mp = Math.min(100, u.mp + 18)
+    const ratio = row ? skillRatio(row.power, u.levels[slot], u.awake && slot === signatureSlot) : 1
     const friends = this.units.filter((w) => u.enemy === w.enemy && alive(w))
-    if (!s) u.mp = Math.min(100, u.mp + 18)
-    if (effect === 'heal') this.heal(u, v, amount)
-    else if (effect === 'cleanse' || effect === 'revive') {
-      if (!alive(v) && effect === 'revive') {
-        v.hp = 1
-        this.transition(v, 'RECOVERING')
-        v.until = this.tick + 10
-        this.emit('revive', u, v)
-        friends.push(v)
-      }
-      for (const w of friends) {
-        for (const name of Object.keys(w.effects) as Status[])
-          if (!fx[name].positive) delete w.effects[name]
-        this.heal(u, w, amount)
-      }
-    } else if (effect === 'ward' || effect === 'shield') {
-      for (const w of effect === 'ward' ? friends : [v]) {
-        w.shield = Math.min(w.max, w.shield + amount)
-        this.emit('absorb', u, w, amount)
-      }
-    } else if (effect === 'summon') this.apply(u, u, 'summon', amount * 0.56)
-    else {
-      if (effect === 'taunt') this.apply(u, u, 'taunt', 0)
-      const targets = ['aoe', 'taunt'].includes(effect)
-        ? this.units.filter((w) => w.enemy !== u.enemy && alive(w))
-        : [v]
+    for (const effect of row?.effects ?? basicEffects) {
+      const targets =
+        effect.to === 'self'
+          ? [u]
+          : effect.to === 'allies'
+            ? friends
+            : effect.to === 'foes'
+              ? this.units.filter((w) => w.enemy !== u.enemy && alive(w))
+              : [v]
       for (const w of targets) {
-        this.hit(u, w, ratio)
-        if (alive(w) && effect in fx && effect !== 'taunt')
-          this.apply(u, w, effect as Status, u.atk * 0.35)
+        if (effect.kind === 'revive') {
+          if (alive(w)) continue
+          w.hp = 1
+          this.transition(w, 'RECOVERING')
+          w.until = this.tick + 10
+          this.emit('revive', u, w)
+          friends.push(w)
+        } else if (alive(w)) this.resolve(u, w, effect, ratio)
       }
+    }
+  }
+  private resolve(u: Unit, v: Unit, effect: SkillEffect, ratio: number) {
+    const share = effect.ratio ?? 1
+    const amount = Math.round(u.atk * ratio) * share
+    switch (effect.kind) {
+      case 'damage':
+        this.hit(u, v, ratio * share)
+        break
+      case 'heal':
+        this.heal(u, v, amount)
+        break
+      case 'shield': {
+        const shield = Math.round(amount)
+        v.shield = Math.min(v.max, v.shield + shield)
+        this.emit('absorb', u, v, shield)
+        break
+      }
+      case 'dispel':
+        // Allies lose harmful statuses and enemies lose helpful ones.
+        for (const name of Object.keys(v.effects) as Status[])
+          if (fx[name].positive === (u.enemy !== v.enemy)) delete v.effects[name]
+        break
+      case 'status':
+        this.apply(
+          u,
+          v,
+          effect.status as Status,
+          effect.flat ? u.atk * effect.flat : amount,
+          effect.seconds,
+        )
     }
   }
   step() {
