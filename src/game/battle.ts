@@ -1,7 +1,19 @@
 import { C, E, J, H, S, fx, maps, random } from './data'
 import { party, stats, unlock, regenerate, type Save } from './account'
 
-export const fps = 20
+import {
+  CombatEmitter,
+  fps,
+  makeSkill,
+  selectSkill,
+  type Cast,
+  type Skill,
+  type UnitState,
+  type CombatConfig,
+  type ControlMode,
+} from './combat'
+export { fps }
+const bufferTicks = Math.round(0.2 * fps)
 export type Mode = 'campaign' | 'gold' | 'ore' | 'tower'
 export type Command = {
   tick: number
@@ -10,6 +22,8 @@ export type Command = {
   slot?: number
 }
 export type RecordInput = {
+  mcId?: number
+  config?: CombatConfig
   seed: number
   id: number
   stage: number
@@ -81,6 +95,7 @@ export function enter(
     return
   a.energy -= s.cost
   return {
+    mcId: party(a).indexOf(a.lead),
     seed,
     id: ++a.battle,
     stage,
@@ -105,7 +120,8 @@ function entity(base: ReturnType<typeof snapshot>[number], id: number, slot: num
     mp: 24,
     shield: 0,
     enemy: id >= 5,
-    cd: [0, 0, 0, 0],
+    skills: J[base.job].skills.map((id, slot) => makeSkill(slot, S[id].effect, S[id].cd)),
+    basic: makeSkill(-1, 'basic', J[base.job].interval),
     target: -1,
     threat: 0,
     patk: base.atk * (magic ? 0.64 : 1),
@@ -123,14 +139,21 @@ function entity(base: ReturnType<typeof snapshot>[number], id: number, slot: num
     effects: {} as Partial<
       Record<Status, { end: number; stacks: number; source: number; power: number }>
     >,
-    state: 'idle',
+    state: 'IDLE' as UnitState,
     until: 0,
-    pending: null as null | { at: number; slot: number; target: number },
+    pending: null as Cast | null,
   }
 }
 const alive = (u: Unit) => u.hp > 0
 const weakest = (a: Unit[]) => a.slice().sort((x, y) => x.hp / x.max - y.hp / y.max)[0]
+const locked = (u: Unit) => !!(u.effects.freeze || u.effects.sleep || u.effects.fear || u.effects.stun)
 export class Battle {
+  readonly hooks = new CombatEmitter()
+  readonly mcId: number
+  get mcMode(): ControlMode {
+    return this.auto ? 'AUTO' : 'MANUAL'
+  }
+  private input?: { slot: number; expires: number }
   tick = 0
   wave = 0
   result: 'win' | 'loss' | null = null
@@ -153,6 +176,7 @@ export class Battle {
     private waves = maps[run.stage].waves,
   ) {
     this.rng = random(run.seed)
+    this.mcId = run.mcId ?? 0
     this.auto = run.auto
     this.ult = run.ult
     this.units = run.team.map((u, i) => entity(u, i, i))
@@ -161,14 +185,34 @@ export class Battle {
   trace(s: string) {
     if (this.debug) this.log.push(this.tick + ' ' + s)
   }
+  private transition(u: Unit, to: UnitState) {
+    const from = u.state
+    if (from === to) return
+    u.state = to
+    this.hooks.emit('onStateChange', { tick: this.tick, unitId: u.id, from, to })
+  }
+  private clearActions(reset = false) {
+    this.input = undefined
+    for (const u of this.units) {
+      u.pending = null
+      u.until = u.next = 0
+      u.target = -1
+      if (reset) for (const skill of [...u.skills, u.basic]) skill.cooldown_remaining = 0
+      this.transition(u, alive(u) ? 'IDLE' : 'DEAD')
+    }
+  }
+  private finish(result: 'win' | 'loss') {
+    this.result = result
+    this.clearActions(result === 'loss' && this.run.config?.wipe === 'reset')
+  }
   spawn() {
+    this.clearActions(this.run.config?.wave === 'reset')
     const wave = this.waves[this.wave++],
       m = this.run.scale
     this.units = this.units.filter((u) => !u.enemy)
     for (const u of this.units) {
       for (const k of Object.keys(u.effects) as Status[])
         if (u.effects[k]!.source >= 5) delete u.effects[k]
-      u.pending = null
       u.next = this.tick + 7 + u.slot * 3
     }
     wave.forEach((id, i) => {
@@ -192,39 +236,82 @@ export class Battle {
       u.mp = 12
       this.units.push(u)
     })
+    for (const u of this.units) if (alive(u)) this.transition(u, 'MOVING')
     this.focus = -1
     this.events.push({ type: 'wave', tick: this.tick, from: 0, to: 0, n: this.wave, slot: 0 })
     this.trace('wave ' + this.wave)
   }
-  command(kind: Command['kind'], who = 0, slot?: number) {
+  command(kind: Command['kind'], who = this.mcId, slot?: number) {
     if (!this.replay && !this.result) this.run.commands.push({ tick: this.tick + 1, kind, who, slot })
   }
-  ready(u: Unit, slot: number) {
-    const s = S[J[u.job].skills[slot]]
+  private available(u: Unit, skill: Skill) {
     return (
       alive(u) &&
-      !u.pending &&
-      !u.effects.stun &&
-      !u.effects.freeze &&
-      !u.effects.sleep &&
-      !u.effects.fear &&
-      !u.effects.silence &&
-      u.mp >= s.mana &&
-      u.cd[slot] <= this.tick
+      !locked(u) &&
+      !skill.cooldown_remaining &&
+      (skill.slot < 0 || (!u.effects.silence && u.mp >= S[J[u.job].skills[skill.slot]].mana))
     )
   }
-  select(u: Unit, effect: string) {
+  ready(u: Unit, slot: number) {
+    const skill = u.skills[slot]
+    return (
+      !!skill &&
+      !this.result &&
+      this.tick >= this.pauseUntil &&
+      this.available(u, skill) &&
+      u.until <= this.tick &&
+      (!u.pending || (u.pending.skill.interruptible && u.pending.skill !== skill))
+    )
+  }
+  canQueue(u: Unit, slot: number) {
+    return (
+      u.id === this.mcId &&
+      alive(u) &&
+      !this.result &&
+      this.tick >= this.pauseUntil &&
+      u.skills[slot]?.cooldown_remaining <= bufferTicks &&
+      u.mp >= S[J[u.job].skills[slot]].mana &&
+      (this.ready(u, slot) ||
+        (u.pending
+          ? u.pending.started +
+            u.pending.skill.cast_time +
+            u.pending.skill.channel_time +
+            u.pending.skill.recovery_time
+          : u.until) <=
+          this.tick + bufferTicks)
+    )
+  }
+  private choose(u: Unit) {
+    const manual = u.id === this.mcId && this.mcMode === 'MANUAL'
+    const canUlt = u.id !== this.mcId || this.ult
+    return selectSkill([...u.skills, u.basic], (skill) => {
+      if (!this.available(u, skill) || (manual && skill.slot >= 0)) return false
+      if (u.pending && (!u.pending.skill.interruptible || skill.priority <= u.pending.skill.priority))
+        return false
+      return skill.conditions.every((condition) => {
+        switch (condition) {
+          case 'ultimate':
+            return canUlt
+          case 'reserveMana':
+            return !canUlt || u.skills[3].cooldown_remaining > 0 || u.mp < 42
+          case 'injured':
+            return this.units.some((v) => v.enemy === u.enemy && alive(v) && v.hp < v.max * 0.78)
+        }
+      })
+    })
+  }
+  select(u: Unit, policy: Skill['target_policy']) {
     const friends = this.units.filter((v) => v.enemy === u.enemy),
       foes = this.units.filter((v) => v.enemy !== u.enemy && alive(v))
-    if (effect === 'revive' && friends.some((v) => !alive(v))) return friends.find((v) => !alive(v))
-    if (['shield', 'heal', 'revive', 'cleanse', 'ward', 'summon'].includes(effect)) {
-      if (effect === 'summon') return u
+    if (policy === 'self') return u
+    if (policy === 'revive' && friends.some((v) => !alive(v))) return friends.find((v) => !alive(v))
+    if (policy === 'weakest' || policy === 'revive') {
       return (
         friends.find((v) => !u.enemy && v.id === this.ally && alive(v)) ?? weakest(friends.filter(alive))
       )
     }
     if (u.effects.confusion) return weakest(friends.filter(alive))
-    if (effect === 'snipe') return foes.at(-1)
+    if (policy === 'back') return foes.at(-1)
     return (
       foes.find((v) => v.effects.taunt) ??
       foes.find((v) => !u.enemy && v.id === this.focus) ??
@@ -251,6 +338,10 @@ export class Battle {
       power,
       stacks: Math.min(f.stacks, 1 + (v.effects[k]?.stacks || 0)),
       end: this.tick + f.duration * fps,
+    }
+    if (locked(v) && alive(v)) {
+      v.pending = null
+      this.transition(v, 'CC_LOCKED')
     }
     if (!u.enemy) this.metrics.status++
     this.trace(v.name + ' +' + k)
@@ -314,12 +405,10 @@ export class Battle {
     if (!dot && u.sustain) this.heal(u, u, n * u.sustain)
     if (!alive(v)) {
       v.pending = null
-      v.state = 'death'
+      if (v.id === this.mcId) this.input = undefined
+      this.transition(v, 'DEAD')
       v.effects = {}
       this.trace('death ' + v.name)
-    } else if (!v.pending && n) {
-      v.state = 'hit'
-      v.until = this.tick + 4
     }
     if (v.boss && v.phase === 1 && v.hp < v.max * 0.5 && alive(v)) {
       v.phase = 2
@@ -328,31 +417,49 @@ export class Battle {
       v.mp = 100
     }
   }
-  start(u: Unit, slot: number) {
-    if (u.pending || !alive(u) || (slot >= 0 && !this.ready(u, slot))) return
-    const s = S[J[u.job].skills[slot]],
-      target = this.select(u, s?.effect)
-    if (!target) return
-    if (s) {
-      u.cd[slot] = this.tick + s.cd * fps
-      u.mp -= s.mana
+  private start(u: Unit, skill: Skill) {
+    const { slot } = skill
+    const target = this.select(u, skill.target_policy)
+    if (!target) return false
+    u.next = 0
+    if (slot >= 0) {
+      u.mp -= S[J[u.job].skills[slot]].mana
       if (!u.enemy) this.metrics.casts++
     }
-    const delay = slot === 3 ? 13 : slot >= 0 ? 8 : 6
-    u.pending = { slot, target: target.id, at: this.tick + delay }
+    skill.cooldown_remaining = Math.round(skill.cooldown * (slot < 0 && u.effects.slow ? 1.6 : 1))
+    u.pending = { skill, target: target.id, started: this.tick }
     u.target = target.id
-    u.state = slot === 3 ? 'ultimate' : slot >= 0 ? 'skill' + (slot + 1) : 'attack'
-    u.next = this.tick + Math.round(fps * (s?.cd ? 1 : u.interval) * (u.effects.slow ? 1.6 : 1))
-    u.until = this.tick + delay + 6
-    this.emit('swing', u, target, delay, slot)
+    this.transition(u, 'CASTING')
+    this.hooks.emit('onSkillStart', { tick: this.tick, unitId: u.id, targetId: target.id, slot })
+    this.emit('swing', u, target, skill.hit_frames[0], slot)
+    this.advanceCast(u, u.pending)
+    return true
   }
-  strike(u: Unit, p: NonNullable<Unit['pending']>) {
-    const s = S[J[u.job].skills[p.slot]],
+  private advanceCast(u: Unit, cast: Cast) {
+    const elapsed = this.tick - cast.started
+    const skill = cast.skill
+    if (elapsed >= skill.cast_time && skill.channel_time) this.transition(u, 'CHANNELING')
+    if (skill.hit_frames.includes(elapsed)) this.strike(u, cast)
+    if (u.pending !== cast || elapsed < skill.cast_time + skill.channel_time) return
+    u.pending = null
+    u.until = this.tick + skill.recovery_time
+    this.transition(u, skill.recovery_time ? 'RECOVERING' : 'IDLE')
+  }
+  private strike(u: Unit, p: Cast) {
+    const { slot } = p.skill
+    const s = S[J[u.job].skills[slot]],
       effect = s?.effect || 'basic'
     let v = this.units[p.target]
-    if (!v || (!alive(v) && effect !== 'revive')) v = this.select(u, effect)!
+    if (!v || (!alive(v) && effect !== 'revive')) v = this.select(u, p.skill.target_policy)!
     if (!v) return
-    const ratio = s ? skillRatio(s.power, u.levels[p.slot], u.awake && p.slot === 3) : 1
+    this.hooks.emit('onHitFrame', {
+      tick: this.tick,
+      unitId: u.id,
+      targetId: v.id,
+      slot,
+      offset: this.tick - p.started,
+    })
+    const ratio = s ? skillRatio(s.power, u.levels[slot], u.awake && slot === 3) : 1
     const amount = Math.round(u.atk * ratio)
     const friends = this.units.filter((w) => u.enemy === w.enemy && alive(w))
     if (!s) u.mp = Math.min(100, u.mp + 18)
@@ -360,7 +467,7 @@ export class Battle {
     else if (effect === 'cleanse' || effect === 'revive') {
       if (!alive(v) && effect === 'revive') {
         v.hp = 1
-        v.state = 'revive'
+        this.transition(v, 'RECOVERING')
         v.until = this.tick + 10
         this.emit('revive', u, v)
         friends.push(v)
@@ -383,7 +490,6 @@ export class Battle {
         : [v]
       for (const w of targets) {
         this.hit(u, w, ratio)
-        if (effect === 'twin') this.hit(u, w, ratio)
         if (alive(w) && effect in fx && effect !== 'taunt')
           this.apply(u, w, effect as Status, u.atk * 0.35)
       }
@@ -398,25 +504,40 @@ export class Battle {
         if (c.who >= 5) this.focus = this.focus === c.who ? -1 : c.who
         else this.ally = this.ally === c.who ? -1 : c.who
       }
-      if (c.kind === 'cast' && c.who < 5) this.start(this.units[c.who], c.slot!)
+      if (
+        c.kind === 'cast' &&
+        c.who === this.mcId &&
+        this.tick >= this.pauseUntil &&
+        c.slot !== undefined &&
+        this.units[c.who].skills[c.slot] &&
+        alive(this.units[c.who])
+      ) {
+        this.input = { slot: c.slot, expires: this.tick + bufferTicks - 1 }
+      }
       if (c.kind === 'auto') this.auto = !this.auto
       if (c.kind === 'ult') this.ult = !this.ult
       if (c.kind === 'quit') {
-        this.result = 'loss'
+        this.finish('loss')
         return
+      }
+    }
+    // Party slots 0..4 followed by enemy slots 5+ are always in ascending ID order.
+    for (const u of this.units) {
+      for (const skill of [...u.skills, u.basic]) {
+        if (skill.cooldown_remaining > 0 && --skill.cooldown_remaining === 0)
+          this.hooks.emit('onCooldownReady', { tick: this.tick, unitId: u.id, slot: skill.slot })
       }
     }
     if (this.pauseUntil > this.tick) return
     for (const u of this.units.filter(alive)) {
       if (!alive(u)) continue
-      if (u.until <= this.tick && !u.pending) u.state = 'idle'
       if (this.tick % fps === 0) u.mp = Math.min(100, u.mp + 6 + (J[u.job].trait.mana ?? 0))
       for (const k of Object.keys(u.effects) as Status[]) {
         const e = u.effects[k]
         if (!e) continue
         if (fx[k].periodic && this.tick % fps === 0) {
           if (k === 'summon') {
-            const t = this.select(u, 'basic')
+            const t = this.select(u, 'foe')
             if (t) this.hit(u, t, 0, e.power)
           } else if (k === 'regen') this.heal(u, u, e.power)
           else this.hit(this.units[e.source], u, 0, e.power * e.stacks)
@@ -427,35 +548,34 @@ export class Battle {
         }
       }
       if (!alive(u)) continue
-      if (u.effects.freeze || u.effects.stun || u.effects.sleep || u.effects.fear) {
-        u.state = 'stun'
-        continue
+      if (locked(u)) continue
+      // Resolve player input before an interruptible basic reaches its hit frame.
+      if (u.id === this.mcId && this.input) {
+        const { slot, expires } = this.input
+        if (this.tick > expires) this.input = undefined
+        else if (this.ready(u, slot) && this.start(u, u.skills[slot])) {
+          this.input = undefined
+          continue
+        }
       }
-      if (u.pending && u.pending.at <= this.tick) {
-        this.strike(u, u.pending)
-        u.pending = null
+      if (u.pending) this.advanceCast(u, u.pending)
+      if (!alive(u) || locked(u)) continue
+      if (!u.pending) {
+        if (u.until > this.tick) {
+          this.transition(u, 'RECOVERING')
+          continue
+        }
+        this.transition(u, u.next > this.tick ? 'MOVING' : 'IDLE')
       }
-      if (!u.pending && u.next <= this.tick) {
-        const canUlt = u.enemy || this.ult
-        const choice =
-          (u.enemy || this.auto) && (!canUlt || u.mp < 42)
-            ? [0, 1, 2].find((i) => {
-                const e = S[J[u.job].skills[i]].effect
-                return (
-                  this.ready(u, i) &&
-                  (!['heal', 'cleanse'].includes(e) ||
-                    this.units.some((v) => v.enemy === u.enemy && alive(v) && v.hp < v.max * 0.78))
-                )
-              })
-            : undefined
-        this.start(u, canUlt && this.ready(u, 3) ? 3 : (choice ?? -1))
-      }
+      if (u.next > this.tick || (u.pending && !u.pending.skill.interruptible)) continue
+      const skill = this.choose(u)
+      if (skill) this.start(u, skill)
     }
     const survivors = this.units.filter((u) => !u.enemy && alive(u))
-    if (!survivors.length || this.tick >= fps * C.limit) this.result = 'loss'
+    if (!survivors.length || this.tick >= fps * C.limit) this.finish('loss')
     else if (!this.units.some((u) => u.enemy && alive(u))) {
       if (this.wave === this.waves.length) {
-        this.result = 'win'
+        this.finish('win')
         this.stars = 1 + Number(survivors.length === 5) + Number(this.tick < fps * 60)
       } else {
         this.spawn()
