@@ -2,15 +2,19 @@
   "replay": ["Replay", "เล่นซ้ำ"],
   "wave": ["Wave", "ระลอก"],
   "auto": ["Auto", "ออโต้"],
-  "auto_ult": ["Auto Ult", "ท่าไม้ตาย"],
+  "Normal Attack": ["Normal Attack", "โจมตีปกติ"],
+  "Basic Skill": ["Basic Skill", "สกิลพื้นฐาน"],
+  "Upper Skill": ["Upper Skill", "สกิลขั้นสูง"],
+  "Signature Skill": ["Signature Skill", "สกิลประจำตัว"],
+  "auto_ult": ["Auto Signature", "สกิลประจำตัวออโต้"],
   "speed": ["Speed", "ความเร็ว"],
   "pause": ["Pause", "หยุด"],
   "select": ["Select ", "เลือก "],
   "could_not_load_battle_return": ["Could not load battle · Return", "โหลดไม่ได้ · ย้อนกลับ"],
   "paused": ["Paused", "หยุดชั่วคราว"],
   "choose_a_portrait_for_skills_tap": [
-    "Choose a portrait for skills. Tap fighters on the field to target attacks or healing.",
-    "แตะภาพเพื่อเลือกทักษะ แตะตัวละครในสนามเพื่อเลือกเป้าโจมตีหรือรักษา"
+    "Tap skills beside the MC portrait to cast. Tap a portrait to focus healing or an enemy to focus attacks.",
+    "แตะสกิลข้างภาพ MC เพื่อใช้สกิล แตะภาพเพื่อนเพื่อเน้นการรักษา หรือแตะศัตรูเพื่อเน้นการโจมตี"
   ],
   "auto_repeat": ["Auto repeat", "เล่นซ้ำอัตโนมัติ"],
   "on": ["On", "เปิด"],
@@ -94,7 +98,7 @@
   "reduced_effects": ["Reduced effects", "ลดเอฟเฟกต์"],
   "screen_shake": ["Screen shake", "ภาพสั่น"],
   "auto_skills": ["Auto skills", "ทักษะอัตโนมัติ"],
-  "auto_ultimate": ["Auto ultimate", "ท่าไม้ตายอัตโนมัติ"],
+  "auto_ultimate": ["Auto Signature Skill", "ใช้สกิลประจำตัวอัตโนมัติ"],
   "progress_is_saved_on_this_browser": [
     "Progress is saved on this browser.",
     "บันทึกความคืบหน้าในเบราว์เซอร์นี้"
@@ -184,7 +188,7 @@
   "limit_break": ["Limit break", "ทะลวงขีดจำกัด"],
   "specialization_choose_one_bonus": ["Specialization · Choose one bonus.", "ความเชี่ยวชาญ · เลือกหนึ่งโบนัส"],
   "upgrade": ["Upgrade", "อัปเกรด"],
-  "basic_attack_100_every": ["Basic attack · 100% every ", "โจมตีพื้นฐาน · 100% ทุก "],
+  "attack_interval": ["100% every ", "100% ทุก "],
   "bond_with": ["Bond with ", "คู่หู "],
   "give_a_rose_5": ["Give a rose +5", "มอบกุหลาบ +5"],
   "when_the_northern_bells_fell_silent": [

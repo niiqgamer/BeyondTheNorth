@@ -7,7 +7,12 @@ export type CombatConfig = {
   wave?: 'keep' | 'reset'
   wipe?: 'keep' | 'reset'
 }
+export const activeSlots = ['Basic Skill', 'Upper Skill', 'Signature Skill'] as const
+export const signatureSlot = activeSlots.indexOf('Signature Skill')
+export type SlotName = 'Normal Attack' | (typeof activeSlots)[number]
+
 export type Skill = {
+  slotName: SlotName
   slot: number
   cooldown: number
   cooldown_remaining: number
@@ -29,14 +34,15 @@ export type Cast = {
 // All times are ticks relative to skill start. Basic attacks use slot -1.
 export function makeSkill(slot: number, effect: string, seconds: number): Skill {
   const twin = effect === 'twin'
-  const cast = slot < 0 ? 6 : slot === 3 ? 13 : 8
-  const conditions: Skill['conditions'] = slot === 3 ? ['ultimate'] : slot < 0 ? [] : ['reserveMana']
+  const cast = slot < 0 ? 6 : slot === signatureSlot ? 13 : 8
+  const conditions: Skill['conditions'] = slot === signatureSlot ? ['ultimate'] : slot < 0 ? [] : ['reserveMana']
   if (effect === 'heal' || effect === 'cleanse') conditions.push('injured')
   return {
     slot,
+    slotName: slot === -1 ? 'Normal Attack' : activeSlots[slot],
     cooldown: Math.round(seconds * fps),
     cooldown_remaining: 0,
-    priority: slot < 0 ? 0 : slot === 3 ? 4 : 3 - slot,
+    priority: slot < 0 ? 0 : slot === signatureSlot ? 4 : 3 - slot,
     cast_time: cast,
     channel_time: twin ? 3 : 0,
     recovery_time: 6,

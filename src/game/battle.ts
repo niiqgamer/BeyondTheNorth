@@ -3,6 +3,7 @@ import { party, stats, unlock, regenerate, type Save } from './account'
 
 import {
   CombatEmitter,
+  signatureSlot,
   fps,
   makeSkill,
   selectSkill,
@@ -69,6 +70,7 @@ export function snapshot(a: Save) {
       dye: a.dyes[id] ?? 0,
       job,
       element,
+      level: h.level,
       levels: h.skills.slice(),
       boss: false,
       awake: h.awake,
@@ -226,7 +228,8 @@ export class Battle {
             crit: 0.08,
             sustain: 0,
             dye: 0,
-            levels: [0, 0, 0, 0],
+            level: 0,
+            levels: [0, 0, 0],
             awake: false,
           },
           5 + i,
@@ -293,7 +296,7 @@ export class Battle {
           case 'ultimate':
             return canUlt
           case 'reserveMana':
-            return !canUlt || u.skills[3].cooldown_remaining > 0 || u.mp < 42
+            return !canUlt || u.skills[signatureSlot].cooldown_remaining > 0 || u.mp < 42
           case 'injured':
             return this.units.some((v) => v.enemy === u.enemy && alive(v) && v.hp < v.max * 0.78)
         }
@@ -459,7 +462,7 @@ export class Battle {
       slot,
       offset: this.tick - p.started,
     })
-    const ratio = s ? skillRatio(s.power, u.levels[slot], u.awake && slot === 3) : 1
+    const ratio = s ? skillRatio(s.power, u.levels[slot], u.awake && slot === signatureSlot) : 1
     const amount = Math.round(u.atk * ratio)
     const friends = this.units.filter((w) => u.enemy === w.enemy && alive(w))
     if (!s) u.mp = Math.min(100, u.mp + 18)

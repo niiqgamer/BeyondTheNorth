@@ -1,3 +1,4 @@
+import { signatureSlot } from '../game/combat'
 import { useState, useRef, useEffect } from 'react'
 import { Pause, Play, Flag, ScrollText, RotateCcw, Crosshair } from 'lucide-react'
 import { Battle, fps, towerStage, skillRatio, type RecordInput } from '../game/battle'
@@ -23,7 +24,6 @@ export default function Fight({
   const [ready, setReady] = useState(false),
     [error, fail] = useState(false)
   const [, refresh] = useState(0),
-    [selected, select] = useState(b.mcId),
     [paused, pause] = useState(false),
     [log, show] = useState(false)
   const [ended, end] = useState(false),
@@ -34,9 +34,9 @@ export default function Fight({
   const canvas = useRef<HTMLCanvasElement>(null),
     overlay = useRef<HTMLCanvasElement>(null)
   const stage = maps[run.stage],
-    hero = b.units[selected],
+    remaining = Math.max(0, C.limit - Math.floor(b.tick / fps)),
     boss = b.units.find((u) => u.boss)
-  const unitName = (u: typeof hero) =>
+  const unitName = (u: Battle['units'][number]) =>
     u.enemy ? local(E.find((enemy) => enemy.art === u.art)!) : u.name
   const following = run.mode === 'tower' ? towerStage(a) : run.stage
   const retry = () => start(following, run.diff, run.mode)
@@ -124,7 +124,7 @@ export default function Fight({
     })
   }
   return (
-    <section className="fight">
+    <section className={ended ? 'fight finished' : 'fight'}>
       <div
         className="battleplane"
         style={{ backgroundImage: 'url(' + art.scenes[stage.env as 'forest' | 'abbey'] + ')' }}
@@ -184,33 +184,42 @@ export default function Fight({
           })}
       </div>
       <div className="fighthead row">
-        <div>
-          <h3>{replay ? t('replay') : local(stage)}</h3>
+        <button className="round" aria-label={t('pause')} onClick={() => pause(true)}>
+          <Pause fill="currentColor" size={21} />
+        </button>
+        <h3>
+          {replay && t('replay') + ' · '}
+          {local(stage)}
+        </h3>
+        <div className="battle-clock">
+          <time>
+            {String(Math.floor(remaining / 60)).padStart(2, '0')}:
+            {String(remaining % 60).padStart(2, '0')}
+          </time>
           <small>
-            {t('wave')} {b.wave}/{stage.waves.length}　·　{Math.floor(b.tick / fps)} / {C.limit}s
+            {t('wave')} {b.wave} / {stage.waves.length}
           </small>
+          {boss && (
+            <div className="boss">
+              {unitName(boss)} {boss.phase === 2 ? ' · ' + t('phase_two') : ''} · {boss.hp}/{boss.max}
+              <Line n={boss.hp} total={boss.max} />
+            </div>
+          )}
         </div>
         <div className="spacer" />
-        {boss && (
-          <div className="boss">
-            {unitName(boss)} {boss.phase === 2 ? ' · ' + t('phase_two') : ''} · {boss.hp}/{boss.max}
-            <Line n={boss.hp} total={boss.max} />
-          </div>
-        )}
-        <div className="spacer" />
         {!replay && (
-          <>
+          <div className="mc-switches row">
             <small>MC</small>
-            <button className={'btn ' + (b.auto ? 'on' : '')} onClick={() => control('auto')}>
+            <button aria-pressed={b.auto} onClick={() => control('auto')}>
               {t('auto')}
             </button>
-            <button className={'btn ' + (b.ult ? 'on' : '')} onClick={() => control('ult')}>
+            <button aria-pressed={b.ult} onClick={() => control('ult')}>
               {t('auto_ult')}
             </button>
-          </>
+          </div>
         )}
         <button
-          className="btn"
+          className="battle-speed"
           aria-label={t('speed')}
           onClick={() => {
             speed.current = (speed.current % 3) + 1
@@ -221,55 +230,73 @@ export default function Fight({
         >
           ×{speed.current}
         </button>
-        <button className="round" aria-label={t('pause')} onClick={() => pause(true)}>
-          <Pause />
-        </button>
       </div>
-      <div className="fightbar row">
-        {b.units.slice(0, 5).map((u) => (
-          <button
-            key={u.id}
-            aria-label={t('select') + u.name}
-            className={'fighter ' + (selected === u.id ? 'chosen' : '')}
-            onClick={() => select(u.id)}
-          >
-            <Portrait id={u.art} size={76} />
-            <small>
-              {u.id === b.mcId ? 'MC · ' : ''}
-              {u.hp}/{u.max}
-            </small>
-            <Line n={u.hp} total={u.max} />
-            <Line n={u.mp} total={100} mp />
-          </button>
-        ))}
-        <div className="spacer" />
-        {J[hero.job].skills.map((sid, i) => {
-          const k = S[sid],
-            cd = Math.ceil(hero.skills[i].cooldown_remaining / fps)
-          return (
-            <button
-              className="cast"
-              key={sid}
-              onClick={() => b.command('cast', selected, i)}
-              disabled={replay || !b.canQueue(hero, i)}
-              title={
-                local(k) +
-                ' · ' +
-                effectName(k.effect, s.th) +
-                ' · ' +
-                Math.round(skillRatio(k.power, hero.levels[i], hero.awake && i === 3) * 100) +
-                '%'
-              }
-            >
-              <span>
-                <Icon item n={J[hero.job].icons[i]} size={58} />
-                {cd > 0 && <b>{cd}s</b>}
-              </span>
-              <strong>{local(k)}</strong>
-              <small>{k.mana} MP</small>
-            </button>
-          )
-        })}
+      <div className="fightbar">
+        {b.units
+          .filter((u) => !u.enemy)
+          .map((u) => {
+            const mc = u.id === b.mcId
+            const name = unitName(u)
+            const stats = name + ' · ' + u.hp + '/' + u.max + ' HP · ' + u.mp + ' MP'
+            return (
+              <div
+                key={u.id}
+                className={'unit-card' + (mc ? ' mc' : '') + (!u.hp ? ' fallen' : '')}
+                role="group"
+                aria-label={name}
+              >
+                <button
+                  className="fighter"
+                  aria-label={t('select') + name}
+                  aria-pressed={b.ally === u.id}
+                  disabled={!u.hp || replay || ended}
+                  onClick={() => b.command('focus', u.id)}
+                  title={stats + ' · ' + t(u.basic.slotName) + ' ' + u.interval + 's'}
+                >
+                  <Portrait id={u.art} size={104} />
+                  <strong>{name}</strong>
+                  <small>
+                    {mc ? 'MC ' : ''}
+                    {u.level > 0 && 'Lv.' + u.level}
+                  </small>
+                  <Line n={u.hp} total={u.max} />
+                  <Line n={u.mp} total={100} mp />
+                </button>
+                <div className="unit-skills">
+                  {u.skills.map((skill, i) => {
+                    const k = S[J[u.job].skills[i]]
+                    const cd = Math.ceil(skill.cooldown_remaining / fps)
+                    const casting = u.pending?.skill === skill
+                    const label = t(skill.slotName) + ' · ' + local(k) + ' · ' + k.mana + ' MP'
+                    const title =
+                      label +
+                      ' · ' +
+                      effectName(k.effect, s.th) +
+                      ' · ' +
+                      Math.round(
+                        skillRatio(k.power, u.levels[i], u.awake && i === signatureSlot) * 100,
+                      ) +
+                      '%'
+                    return (
+                      <button
+                        key={i}
+                        className={
+                          'cast' + (casting ? ' casting' : '') + (b.ready(u, i) ? ' ready' : '')
+                        }
+                        aria-label={label}
+                        title={title}
+                        disabled={replay || ended || !mc || !b.canQueue(u, i)}
+                        onClick={() => b.command('cast', u.id, i)}
+                      >
+                        <Icon item n={J[u.job].icons[i]} size={38} />
+                        {cd > 0 && <b>{cd}</b>}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
       </div>
       {!ready && (
         <div className="loading">
@@ -328,8 +355,10 @@ export default function Fight({
             <p>{t('replay_no_rewards')}</p>
           ) : loot ? (
             <>
-              <div className="row">
-                <Cost gold={loot.gold} crystal={loot.crystal} item={1} count={loot.ore} />
+              <div className="row loot-strip">
+                <Cost gold={loot.gold} />
+                {loot.crystal > 0 && <Cost crystal={loot.crystal} />}
+                <Cost item={1} count={loot.ore} />
                 <Cost item={0} count={2} />
                 <Cost item={7} />
                 {loot.rare && (
@@ -342,8 +371,8 @@ export default function Fight({
                 <b>+{loot.xp} XP</b>
               </div>
               {loot.item && (
-                <div className="row">
-                  <Icon n={gear[loot.item.base].icon} item size={87} />
+                <div className="row loot-gear">
+                  <Icon n={gear[loot.item.base].icon} item size={62} />
                   <b>{gearName(loot.item)}</b> · {t('added_to_inventory')}
                 </div>
               )}
@@ -351,11 +380,6 @@ export default function Fight({
           ) : (
             <p>{t('train_your_company_and_refine_equipment')}</p>
           )}
-          <div className="row">
-            {run.team.map((u) => (
-              <Portrait key={u.art} id={u.art} size={79} />
-            ))}
-          </div>
           {!replay && (
             <div className="row">
               <button className="btn" onClick={() => go('heroes', a.lead)}>

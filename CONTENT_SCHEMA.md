@@ -5,8 +5,8 @@ Source seeds live in `src/game`. Array IDs are zero-based and match the row inde
 | Source | Fields and behavior |
 | --- | --- |
 | heroes.json | 18 rows with ID, name, localized title and bio, class, faction, element, rarity, growth coefficient, bond and art. IDs 0–5 are protagonists. |
-| classes.json | Base HP, attack, defense, basic interval in seconds, ranged flag, two specialization names, four skill references and icons, passive trait. |
-| skills.json | Four actions per class. The last is the ultimate. Each has a name pair, power relative to attack, mana cost, cooldown in seconds and an effect dispatch key. |
+| classes.json | Base HP, attack, defense, basic interval in seconds, ranged flag, two specialization names, three skill references and icons, passive trait. |
+| skills.json | Classes select Basic, Upper and Signature skills in order. Unused skill IDs remain reserved. Each has a name pair, power relative to attack, mana cost, cooldown in seconds and an effect dispatch key. |
 | effects.json | Status name to duration, maximum stacks, positive flag and periodic flag. Refresh sets a new expiry. Scripted heal, shield and multi-target actions use separate effect keys. |
 | enemies.json | Six normal and two boss rows, with name pair, HP, attack, defense, job, element, sprite and boss flag. A boss borrows a class kit and enters phase two below half HP. |
 | stages.json | Name pair, bilingual dialogue, atlas coordinates in percent, environment key, stamina cost, power suggestion, scale, ordered enemy waves and reward table. Each wave has one to five enemy IDs. |
@@ -22,7 +22,7 @@ For a banner the first weight targets hero 6. Normalize by the sum of weights. T
 The storage key is `north.sunspire.v2`. The `Save` type describes serialized state and `playerSave` enforces it on load. New content that changes array lengths needs a migration before existing saves are read.
 
 - `names`, `dyes`, `lead`, `preset` and `parties` track protagonist profiles and three formations. Each party has one active protagonist and four distinct owned companions.
-- `heroes` maps IDs to XP, level, ascension rank, enhancement, affinity, limit breaks, awakening, specialization, four skill ranks, favorite and lock.
+- `heroes` maps IDs to XP, level, ascension rank, enhancement, affinity, limit breaks, awakening, specialization, three skill ranks, favorite and lock.
 - `items` contains unique instance IDs, template references, rarity, refinement, owner, lock, socket and attack roll. Owner −1 denotes an unequipped item. Equipped slots must be unique per owner. Consumables and fragments stack separately by ID.
 - `xp`, `stars`, `counts`, `claimed`, `pulls`, `history`, `tower`, `expedition`, `event`, `guild` and `marks` hold account progression. Timed entries use epoch milliseconds. Quest day keys use UTC.
 - `battle` is the latest issued attempt. `paid` is the latest settled attempt, including defeat. `records` stores replay inputs and outcomes. `transactions` contains timestamps, actions and resulting wallet totals.

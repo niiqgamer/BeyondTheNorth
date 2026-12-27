@@ -1,3 +1,4 @@
+import { signatureSlot } from './combat'
 import { type Battle, type Unit, type Action } from './battle'
 import { J, S, E, maps } from './data'
 import { art } from './assets'
@@ -220,6 +221,12 @@ export class Scene {
       }
       this.vfx.push(e)
     }
+    // Hold the survivors in formation while the results are visible.
+    if (b.result) {
+      this.moves.clear()
+      this.impacts.clear()
+      this.vfx = []
+    }
     // Discard cancelled windups even when multiple simulation ticks ran between draws.
     for (const [id, move] of this.moves) {
       if (t < move.tick + move.n && b.units[id]?.pending?.started !== move.tick) this.moves.delete(id)
@@ -241,6 +248,7 @@ export class Scene {
     }
     this.paint(actors)
     c.clearRect(0, 0, 1600, 900)
+    if (b.result) return
     for (const { id, x, y, height } of actors) {
       const u = b.units[id]
       if (!u.hp) continue
@@ -283,9 +291,9 @@ export class Scene {
             start.x,
             start.y - start.height - 51,
             color,
-            e.slot === 3 ? 34 : 22,
+            e.slot === signatureSlot ? 34 : 22,
           )
-          if (e.slot === 3 && !this.low) {
+          if (e.slot === signatureSlot && !this.low) {
             c.globalAlpha = 0.2 * (1 - p)
             c.fillStyle = color
             c.fillRect(0, 0, 1600, 900)

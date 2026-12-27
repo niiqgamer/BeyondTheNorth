@@ -8,12 +8,12 @@ The account begins with Caelan, Sylva, Nyxara, Elowen, Brann and Isolde. One pro
 
 | Class | Practical role | Passive |
 | --- | --- | --- |
-| Guardian | Shield allies and draw attacks | 10% damage reduction |
-| Bladefighter | Repeated strikes, burning and exposure | 6 extra percentage points of critical chance |
-| Marksman | Shoot a rear enemy, poison and volley | 18% defense penetration |
+| Guardian | Stun enemies and shield allies | 10% damage reduction |
+| Bladefighter | Repeated strikes and burning | 6 extra percentage points of critical chance |
+| Marksman | Shoot a rear enemy and volley | 18% defense penetration |
 | Arcanist | Freeze, expose and burst | 5% more magic attack |
-| Oracle | Heal, cleanse, shield and revive | 25% more healing |
-| Summoner | Wisp damage, silence and party recovery | 2 extra mana per second |
+| Oracle | Heal, cleanse and revive | 25% more healing |
+| Summoner | Wisp damage, silence and burst | 2 extra mana per second |
 
 Two front positions gain 23% defense, the middle holds a flexible role, and two rear positions gain 10% attack. Ordinary targeting favors the front. Taunts precede focus and marksman sniping reaches the back. Two members of one faction give the matching heroes 4% attack, a matching bond adds 4%, and sharing an element grants 6% HP. Five distinct classes grant 5 percentage points of critical chance. Team power summarizes attributes before these tactical bonuses. It never decides a match.
 

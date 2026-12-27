@@ -25,11 +25,25 @@ try {
   await act('.info .gold')
   await p.locator('.fightbar').waitFor()
   await p.locator('.loading').waitFor({ state: 'hidden' })
+  assert.equal(await p.locator('.unit-card').count(), 5)
+  for (const card of await p.locator('.unit-card').all()) {
+    assert.equal(await card.locator('.cast').count(), 3)
+    assert.equal(await card.locator('.meter').count(), 2)
+  }
+  assert.equal(await p.locator('.unit-card:not(.mc) .cast:enabled').count(), 0)
+  assert.deepEqual(
+    await p.locator('.mc .cast').evaluateAll((nodes) => nodes.map((n) => n.ariaLabel.split(' · ')[0])),
+    ['Basic Skill', 'Upper Skill', 'Signature Skill'],
+  )
+  await act('.unit-card:not(.mc) .fighter')
+  await p.locator('.fighter[aria-pressed=true]').waitFor()
   // Wait for the automatic opening attack to land so a new basic attack
   // cannot disable this skill between pointerdown and pointerup.
-  await p.waitForFunction(() => parseFloat(document.querySelector('.fighter .mp i').style.width) >= 42)
-  await act('.cast')
-  await p.locator('.cast b').first().waitFor()
+  await p.waitForFunction(
+    () => parseFloat(document.querySelector('.mc .fighter .mp i').style.width) >= 42,
+  )
+  await act('.mc .cast')
+  await p.locator('.mc .cast b').first().waitFor()
   await act('.target.foe')
   await p.locator('.target.foe .hp svg').first().waitFor()
   await click('Pause')
