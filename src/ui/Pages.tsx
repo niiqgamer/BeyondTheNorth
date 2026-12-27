@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { ChevronRight, Lock, Swords, Star, Play } from 'lucide-react'
 import { C, H, J, maps } from '../game/data'
 import {
+  campaignStage,
   parseSave,
   type Save,
   unlock,
@@ -47,9 +48,9 @@ export function Stars({ n }: { n: number }) {
 }
 export function Adventure() {
   const { a, t, th, go, name, fmt, local, start } = useGame()
-  const last = a.records.find((x) => x.run.mode === 'campaign')?.run
-  const [d, diff] = useState(last?.diff ?? 0),
-    [i, select] = useState(Math.min(maps.length - 1, a.stars[d].filter(Boolean).length))
+  const initial = campaignStage(a)
+  const [d, diff] = useState(initial.difficulty),
+    [i, select] = useState(initial.index)
   const stage = maps[i],
     stars = a.stars[d][i],
     open = unlock(a, d, i),
@@ -89,7 +90,7 @@ export function Adventure() {
             active={d}
             set={(k) => {
               diff(k)
-              select(Math.min(maps.length - 1, a.stars[k].filter(Boolean).length))
+              select(campaignStage(a, k).index)
             }}
             names={th ? ['ปกติ', 'ยาก', 'ฝันร้าย', 'นิรันดร์'] : ['Normal', 'Hard', 'Nightmare', 'Eternal']}
           />
