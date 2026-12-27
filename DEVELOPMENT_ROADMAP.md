@@ -15,4 +15,4 @@ The first online milestone should demonstrate a single authenticated PvE settlem
 
 ## Release checks
 
-Run the unit suite and TypeScript build, then both the regular and standalone browser tests. Check that fresh players can start immediately, that failed purchases preserve balances, that changing language survives reload and that a replay cannot issue equipment. Re-run the seeded campaign test after balance changes. Profile frame times on real desktop and mobile GPUs before making a 60 FPS claim.
+Run the unit suite and TypeScript build, then the browser and launch tests. Check that fresh players can start immediately, that failed purchases preserve balances, that changing language survives reload and that a replay cannot issue equipment. Re-run the seeded campaign test after balance changes. Profile frame times on real desktop and mobile GPUs before making a 60 FPS claim.

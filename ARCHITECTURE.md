@@ -1,6 +1,6 @@
 # Architecture
 
-React owns navigation, presentation and a current account snapshot. The TypeScript combat engine runs without a browser or React. Vite serves the source entry and builds the standard web package. The repository's index.html loads a prebuilt classic script and CSS from play/ so GitHub Pages and extracted archives can run without Vite. scripts/standalone.mjs builds that bundle or embeds it with all media in a standalone document.
+React owns navigation, presentation and a current account snapshot. The TypeScript combat engine runs without a browser or React. Vite serves the source entry and builds the standard web package. The repository's index.html loads a prebuilt classic script and CSS from play/ so GitHub Pages and extracted archives can run without Vite. scripts/pages.mjs builds that bundle.
 
 ## Boundaries
 

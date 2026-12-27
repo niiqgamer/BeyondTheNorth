@@ -39,7 +39,7 @@ try {
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   const address = 'http://127.0.0.1:' + server.address().port + prefix
-  for (const mode of ['pages', 'offline']) {
+  for (const mode of ['pages', 'file']) {
     const page = await browser.newPage({ locale: 'th-TH' })
     page.setDefaultTimeout(20000)
     const failures = []
@@ -50,13 +50,13 @@ try {
     if (mode === 'pages') {
       await page.goto(address)
     } else {
-      // No origin, storage, or secondary HTTP requests are available in this check.
-      await page.route('**/*', (route) => {
-        failures.push(route.request().url().slice(0, 120))
+      // An extracted ZIP must run from disk without any HTTP requests.
+      await page.route(/^https?:/, (route) => {
+        failures.push(route.request().url())
         return route.abort()
       })
       await page.context().setOffline(true)
-      await page.setContent(await readFile('dist/Beyond-the-North.html', 'utf8'))
+      await page.goto(new URL('../index.html', import.meta.url).href)
     }
     await page.getByRole('button', { name: /Rogue/ }).click()
     await page.getByRole('button', { name: 'เริ่มผจญภัย' }).click()

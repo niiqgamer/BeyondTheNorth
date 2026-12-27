@@ -18,12 +18,6 @@ try {
   const act = (selector) => p.locator(selector).first().click()
   const wait = (selector) => p.locator(selector).first().waitFor()
   const home = () => click('Home')
-  if (url.endsWith('.html'))
-    await p.route('**/*', (route) => {
-      if (route.request().url() === url) return route.continue()
-      failures.push(route.request().url())
-      return route.abort()
-    })
   await p.goto(url)
   await click('Paladin')
   await click('Begin adventure')
