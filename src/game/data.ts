@@ -12,6 +12,10 @@ import fx from './effects.json'
 import phrases from './localization.json'
 import art from './manifest.json'
 
+// Keep saved hero IDs stable. Rogue was added after the original companions.
+export const protagonists = [1, 2, 18, 3, 5, 4, 0]
+export const isProtagonist = (id: number) => protagonists.includes(id)
+export const companions = H.filter((h) => !isProtagonist(h.id))
 const S = skillRows as SkillRow[]
 export { C, H, J, S, E, maps, gear, fx }
 // Bump when a change to combat rules would alter a stored replay.
@@ -125,7 +129,7 @@ export function validate() {
     gear,
   )
   for (const b of C.banners)
-    z.object({ cost: pos, weights: z.array(pos).length(H.length - 6), featured: index(H) }).parse(b)
+    z.object({ cost: pos, weights: z.array(pos).length(companions.length), featured: index(H) }).parse(b)
   z.array(index(H)).length(5).parse(C.party)
   for (const f of Object.values(fx)) z.object({ duration: pos, stacks: pos }).parse(f)
   table(keyed.extend({ goal: pos, crystal: pos, gold: pos }), C.quests)

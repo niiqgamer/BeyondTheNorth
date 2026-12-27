@@ -2,13 +2,15 @@
 
 **[เล่นเกมในเบราว์เซอร์ · Play Beyond the North](https://niiqgamer.github.io/BeyondTheNorth/)**
 
-A single-player, landscape browser RPG. Lead a company of five from Sunspire to the Hollow Court. The portrait at the top left changes your class, name and color palette. Choose **Formation** to change positions, then **Adventure → Start battle**. You start with a complete party, supplies and a spare companion. Gear starts in the inventory.
+A single-player, landscape browser RPG. Lead a company of five from Sunspire to the Hollow Court. The portrait at the top left changes your class, name and color palette. Choose **Formation** to change positions, then **Adventure → Start battle**. Choose your main character and name on first launch. You start with a complete party, supplies and a spare companion. Gear starts in the inventory.
 
 ## เริ่มเล่น
 
 - **เล่นบนเว็บ** เปิด [หน้าเกม](https://niiqgamer.github.io/BeyondTheNorth/) โดยตรง หากยังเห็นหน้าเดิม ให้กด Ctrl + Shift + R หรือ Cmd + Shift + R
 - **ดาวน์โหลดจาก GitHub** เลือก **Code → Download ZIP** แตกไฟล์ทั้งหมด แล้วเปิด `index.html` ในโฟลเดอร์ที่มี `play` และ `public` อยู่ด้วย เปิดด้วย Chrome หรือ Edge ได้เลย
 - **ไฟล์เดี่ยว** หากได้รับ `Beyond-the-North.html` ให้บันทึกไฟล์ลงเครื่องก่อน จากนั้นเปิดในเว็บเบราว์เซอร์ หน้าพรีวิวในแอปบางตัวไม่อนุญาตให้รันเกม
+
+เมื่อเริ่มเกมใหม่ ให้เลือก Warrior, Ranger, Rogue, Mage, Incanter, Priest หรือ Paladin ตั้งชื่อ แล้วกด **เริ่มผจญภัย** ตัวละครที่เลือกจะนำทีมและเป็นผู้พูดในเนื้อเรื่อง เซฟเดิมจะเข้าเกมได้ทันที
 
 เกมจะใช้ภาษาไทยเมื่อเบราว์เซอร์ใช้ภาษาไทย หากเมนูเป็นภาษาอังกฤษให้กดรูปเฟืองมุมขวาบน เลือก **ไทย** แล้วกลับหน้าหลัก หากต้องการเปลี่ยนอาชีพ ให้แตะรูปตัวละครมุมซ้ายบน เลือกอาชีพแล้วกด **บันทึกโปรไฟล์** จากนั้นกด **จัดทีม → ผจญภัย → เริ่มต่อสู้**
 
@@ -22,6 +24,10 @@ A single-player, landscape browser RPG. Lead a company of five from Sunspire to 
 - Each campaign win grants account and party XP, equipment and materials. Use **Heroes → Train**, **Skills** and **Equipment → Refine** before the later stages. Claim login and milestone rewards in **Quests**. **Events** has a one-time gift.
 - The game uses local browser storage. File URLs can have different storage per path and browser. Keep a JSON backup from Settings. Importing replaces the current save after confirmation. Use one tab at a time. A reload during combat spends the entry cost and abandons that attempt.
 - Fullscreen landscape gives the controls more room on phones. Audio starts after a pointer gesture. There are no payments, remote services, real-player opponents or analytics.
+
+## Character art
+
+เริ่มสร้างตัวละครใหม่ด้วย [แม่แบบ prompt และแนวทางศิลป์สำหรับตัวละคร](ART_DIRECTION.md#character-sprite-prompt) แล้วกรอกรายละเอียดในวงเล็บเหลี่ยมให้ตรงกับตัวละครแต่ละตัว
 
 ## Run from source
 

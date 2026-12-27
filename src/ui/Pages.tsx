@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { ChevronRight, Lock, Swords, Star, Play } from 'lucide-react'
-import { C, H, J, maps } from '../game/data'
+import { C, H, J, maps, protagonists, companions, isProtagonist } from '../game/data'
 import {
   campaignStage,
   parseSave,
@@ -54,7 +54,7 @@ export function Adventure() {
   const stage = maps[i],
     stars = a.stars[d][i],
     open = unlock(a, d, i),
-    speaker = party(a)[i % 5]
+    speaker = a.lead
   return (
     <Panel title={t('adventure')} extra="adventurepage">
       <div className="atlas flex" style={{ backgroundImage: 'url(' + art.scenes.map + ')' }}>
@@ -232,8 +232,8 @@ export function Summon() {
               <small>{t('each_tenth_draw_on_this_banner')}</small>
               {x.weights.map((w, i) => (
                 <div className="row" key={i}>
-                  <Portrait id={i + 6} size={54} />
-                  {H[i + 6].name} · {rarity(i + 6)}
+                  <Portrait id={companions[i].id} size={54} />
+                  {H[companions[i].id].name} · {rarity(companions[i].id)}
                   <div className="spacer" />
                   {((w / total) * 100).toFixed(2)}%
                 </div>
@@ -289,18 +289,18 @@ function Profile() {
           onChange={(e) => change(e.target.value)}
         />
         <div className="choices">
-          {J.map((j) => (
+          {protagonists.map((heroId) => (
             <button
-              className={'chip ' + (id === j.id ? 'chosen' : '')}
-              key={j.id}
+              className={'chip ' + (id === heroId ? 'chosen' : '')}
+              key={heroId}
               onClick={() => {
-                set(j.id)
-                change(a.names[j.id] ?? H[j.id].name)
-                paint(a.dyes[j.id] ?? 0)
+                set(heroId)
+                change(a.names[heroId] ?? H[heroId].name)
+                paint(a.dyes[heroId] ?? 0)
               }}
             >
-              <Portrait id={j.id} />
-              {local(j)}
+              <Portrait id={heroId} />
+              {local(J[H[heroId].job])}
             </button>
           ))}
         </div>
@@ -487,7 +487,7 @@ function Settings() {
 function Trials() {
   const { a, t, update, start, name, job } = useGame()
   const [now, clock] = useState(Date.now()),
-    free = owned(a).filter((i) => i >= 6 && !party(a).includes(i))
+    free = owned(a).filter((i) => !isProtagonist(i) && !party(a).includes(i))
   const [id, set] = useState(free[0])
   useEffect(() => {
     const timer = setInterval(() => clock(Date.now()), 1000)

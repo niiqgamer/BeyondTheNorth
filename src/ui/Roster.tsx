@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Star, Lock, Unlock, Check, ChevronRight, Swords, Heart, Shield } from 'lucide-react'
-import { C, H, J, gear, type Stat } from '../game/data'
+import { C, H, J, companions, isProtagonist, gear, type Stat } from '../game/data'
 import {
   party,
   recruit,
@@ -375,7 +375,10 @@ export function Heroes() {
               )}
               {trainButton(
                 'limit',
-                t('limit_break') + ' ' + h.limit + (id >= 6 ? ' · ' + a.fragments[id] + '/10 ◆' : ''),
+                t('limit_break') +
+                  ' ' +
+                  h.limit +
+                  (!isProtagonist(id) ? ' · ' + a.fragments[id] + '/10 ◆' : ''),
                 0,
                 h.limit >= 5,
               )}
@@ -620,7 +623,7 @@ export function Equipment() {
                     )}
                   </div>
                 ))
-              : H.slice(6).map((h) => (
+              : companions.map((h) => (
                   <div className="row rule" key={h.id}>
                     <Portrait id={h.id} size={53} />
                     {h.name}

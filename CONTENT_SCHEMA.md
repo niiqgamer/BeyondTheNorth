@@ -4,7 +4,7 @@ Source seeds live in `src/game`. Array IDs are zero-based and match the row inde
 
 | Source | Fields and behavior |
 | --- | --- |
-| heroes.json | 18 rows with ID, name, localized title and bio, class, faction, element, rarity, growth coefficient, bond and art. IDs 0–5 are protagonists. |
+| heroes.json | 19 rows with ID, name, localized title and bio, class, faction, element, rarity, growth coefficient, bond and art. IDs 0–5 and 18 are protagonists. The order in `protagonists` in data.ts controls the character selector. |
 | classes.json | Base HP, attack, defense, basic interval in seconds, ranged flag, two specialization names, three skill references and icons, passive trait. |
 | skills.json | Classes select Basic, Upper and Signature skills in order. Unused skill IDs remain reserved. Each has a name pair, power relative to attack, mana cost, cooldown in seconds, an aim, optional hit count and an ordered effect list. See Skill effects. |
 | skills.v1.json | Effect lists used only to replay attempts recorded before multi-effect skills. Do not edit. |
@@ -56,4 +56,4 @@ The storage key is `north.sunspire.v2`. The `Save` type describes serialized sta
 
 ## Extending content
 
-Replace a texture by updating its manifest path. For a new companion add its template, preserve the order of existing enemy art, update sprite mapping and both banner weight lists, extend player fragment arrays in migration and add tests. The current release assumes six protagonist rows and ten stages in parts of the interface. Combine existing effects in skills.json for new skills. Unique mechanics require a simulation handler and localized effect labels. The development seed editor validates one table at a time and exports its JSON for review. It never writes into the repository.
+Replace a texture by updating its manifest path. For a new companion add its template, preserve the order of existing enemy art, update sprite mapping and both banner weight lists, extend player fragment arrays in migration and add tests. The current release assumes ten stages in parts of the interface. Combine existing effects in skills.json for new skills. Unique mechanics require a simulation handler and localized effect labels. The development seed editor validates one table at a time and exports its JSON for review. It never writes into the repository.

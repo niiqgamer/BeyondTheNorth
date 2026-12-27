@@ -8,34 +8,28 @@
   },
   "sprites": [
     {
-      "body": "/art/h0.webp",
-      "face": [60, 10],
-      "attack": "/art/a0.webp"
+      "body": "/art/mcPALADIN.webp",
+      "face": [51, 8]
     },
     {
-      "body": "/art/h1.webp",
-      "face": [54, 11],
-      "attack": "/art/a1.webp"
+      "body": "/art/mcWARRIOR.webp",
+      "face": [39, 8]
     },
     {
-      "body": "/art/h2.webp",
-      "face": [51, 11],
-      "attack": "/art/a2.webp"
+      "body": "/art/mcRANGER.webp",
+      "face": [47, 10]
     },
     {
-      "body": "/art/h3.webp",
-      "face": [57, 11],
-      "attack": "/art/a3.webp"
+      "body": "/art/mcMAGE.webp",
+      "face": [47, 13]
     },
     {
-      "body": "/art/h4.webp",
-      "face": [53, 14],
-      "attack": "/art/a4.webp"
+      "body": "/art/mcPRIEST.webp",
+      "face": [43, 12]
     },
     {
-      "body": "/art/h5.webp",
-      "face": [53, 10],
-      "attack": "/art/a5.webp"
+      "body": "/art/mcINCANTER.webp",
+      "face": [51, 9]
     },
     {
       "body": "/art/h6.webp",
@@ -98,8 +92,8 @@
       "attack": "/art/a17.webp"
     },
     {
-      "body": "/art/h18.webp",
-      "face": [50, 25]
+      "body": "/art/mcROGUE.webp",
+      "face": [48, 9]
     },
     {
       "body": "/art/h19.webp",
@@ -127,6 +121,10 @@
     },
     {
       "body": "/art/h25.webp",
+      "face": [50, 25]
+    },
+    {
+      "body": "/art/h18.webp",
       "face": [50, 25]
     }
   ],

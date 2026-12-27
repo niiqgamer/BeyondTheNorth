@@ -4,16 +4,17 @@ The watch has vanished from the northern road. The last scout of Thornmere finds
 
 ## Company
 
-The account begins with Caelan, Sylva, Nyxara, Elowen, Brann and Isolde. One protagonist and four companions take the field. Each of the six protagonist profiles keeps its levels, skills, equipment, name and palette. Changing profile replaces the protagonist in all three formations. The shared treasury and companion roster remain.
+Choose a main character before entering Sunspire. The MC speaks in every campaign stage and leads Sylva, Nyxara, Elowen, Brann and Isolde. One protagonist and four companions take the field. Each of the seven protagonist profiles keeps its levels, skills, equipment, name and palette. Changing profile replaces the protagonist in all three formations. The shared treasury and companion roster remain.
 
 | Class | Practical role | Passive |
 | --- | --- | --- |
-| Guardian | Stun and taunt enemies, shield and regenerate allies | 10% damage reduction |
-| Bladefighter | Repeated strikes, bleeding and burning | 6 extra percentage points of critical chance |
-| Marksman | Poison a rear enemy, slow and expose groups | 18% defense penetration |
-| Arcanist | Freeze, expose, blind and burst | 5% more magic attack |
-| Oracle | Heal over time, cleanse with immunity, revive with protection | 25% more healing |
-| Summoner | Shielded wisp, dispel and silence, confusing burst | 2 extra mana per second |
+| Paladin | Stun and taunt enemies, shield and regenerate allies | 10% damage reduction |
+| Warrior | Repeated strikes, bleeding and burning | 6 extra percentage points of critical chance |
+| Ranger | Poison a rear enemy, slow and expose groups | 18% defense penetration |
+| Rogue | Fast strikes, bleeding and poison | 10 extra percentage points of critical chance |
+| Mage | Freeze, expose, blind and burst | 5% more magic attack |
+| Priest | Heal over time, cleanse with immunity, revive with protection | 25% more healing |
+| Incanter | Shielded wisp, dispel and silence, confusing burst | 2 extra mana per second |
 
 Two front positions gain 23% defense, the middle holds a flexible role, and two rear positions gain 10% attack. Ordinary targeting favors the front. Taunts precede focus and marksman sniping reaches the back. Two members of one faction give the matching heroes 4% attack, a matching bond adds 4%, and sharing an element grants 6% HP. Five distinct classes grant 5 percentage points of critical chance. Team power summarizes attributes before these tactical bonuses. It never decides a match.
 

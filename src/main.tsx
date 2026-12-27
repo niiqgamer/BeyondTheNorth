@@ -6,6 +6,7 @@ import { enter, type RecordInput } from './game/battle'
 import { configure } from './game/audio'
 import { ctx, type Page, type Context, art } from './ui/common'
 import { Lobby } from './ui/Lobby'
+import { CharacterSelect } from './ui/CharacterSelect'
 import { Formation, Heroes, Equipment } from './ui/Roster'
 import { Adventure, Other, Summon } from './ui/Pages'
 import '@fontsource/cinzel/latin-700.css'
@@ -134,7 +135,9 @@ function App() {
         className={a.settings.low ? 'low' : ''}
       >
         <Suspense fallback={<div className="loading">{title}</div>}>
-          {page === 'lobby' ? (
+          {a.choosing ? (
+            <CharacterSelect />
+          ) : page === 'lobby' ? (
             <Lobby />
           ) : page === 'heroes' ? (
             <Heroes />

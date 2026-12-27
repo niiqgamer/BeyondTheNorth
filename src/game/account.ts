@@ -1,5 +1,5 @@
 import { playerSave } from './schema'
-import { C, H, gear, job, random, type Stat, maps } from './data'
+import { C, H, isProtagonist, companions, gear, job, random, type Stat, maps } from './data'
 import type { RecordInput } from './battle'
 
 export type Hero = {
@@ -27,6 +27,7 @@ export type Item = {
   roll: number
 }
 export type Save = {
+  choosing?: boolean
   version: number
   name: string
   names: Record<number, string>
@@ -91,9 +92,10 @@ export function recruit(a: Save, id: number) {
   return true
 }
 export function choose(a: Save, id: number, name: string) {
-  if (id < 0 || id >= 6 || !name.trim()) return false
+  if (!isProtagonist(id) || !name.trim()) return false
   if (!a.heroes[id]) recruit(a, id)
   a.parties = a.parties.map((p) => p.map((x) => (x === a.lead ? id : x)))
+  delete a.choosing
   a.lead = id
   a.name = name.trim().slice(0, 16)
   a.names[id] = a.name
@@ -170,7 +172,7 @@ export const party = (a: Save) => a.parties[a.preset]
 export const owned = (a: Save) =>
   Object.keys(a.heroes)
     .map(Number)
-    .filter((i) => i >= 6 || i === a.lead)
+    .filter((i) => !isProtagonist(i) || i === a.lead)
 export const accountLevel = (a: Save) => 1 + Math.floor(a.xp / 200)
 export const cap = (a: Save, h: Hero) =>
   Math.min(C.levelCap + h.rank * 5 + h.limit * 2, 8 + accountLevel(a) * 3)
@@ -190,7 +192,7 @@ export function swap(a: Save, slot: number, id: number) {
     !a.heroes[id] ||
     slot < 0 ||
     slot >= 5 ||
-    (id < 6 && id !== a.lead) ||
+    (isProtagonist(id) && id !== a.lead) ||
     (old < 0 && p[slot] === a.lead) ||
     a.expedition?.id === id
   )
@@ -318,7 +320,7 @@ export function train(a: Save, id: number, what: Training, slot = 0) {
     (what === 'enhance' && h.plus >= 10) ||
     (what === 'ascend' && (h.rank >= 5 || h.level < 5 * (h.rank + 1))) ||
     (what === 'awaken' && (h.awake || !h.rank)) ||
-    (what === 'limit' && (h.limit >= 5 || (id >= 6 && a.fragments[id] < 10))) ||
+    (what === 'limit' && (h.limit >= 5 || (!isProtagonist(id) && a.fragments[id] < 10))) ||
     (what === 'skill' && !(h.skills[slot] < 5)) ||
     (what === 'gift' && h.bond >= 50) ||
     !spend(a, gold, item, count)
@@ -338,7 +340,7 @@ export function train(a: Save, id: number, what: Training, slot = 0) {
       h.awake = true
       break
     case 'limit':
-      if (id >= 6) a.fragments[id] -= 10
+      if (!isProtagonist(id)) a.fragments[id] -= 10
       h.limit++
       break
     case 'skill':
@@ -362,7 +364,7 @@ export function draw(a: Save, b: number, n: 1 | 10, rng = Math.random) {
     const id =
       ++a.pulls[b] % C.pity === 0
         ? banner.featured
-        : 6 + banner.weights.findIndex((w) => (roll -= w) < 0)
+        : companions[banner.weights.findIndex((w) => (roll -= w) < 0)].id
     pulls.push({ id, fresh: recruit(a, id) })
     a.history = [id, ...a.history].slice(0, 80)
     countQuest(a, 'summon')
@@ -452,7 +454,7 @@ export function settle(a: Save, run: RecordInput, stars: number) {
   a.bag[7]++
   a.xp += xp
   const rare = (i + 1) % 5 === 0
-  const fragmentHero = rare ? 6 + Math.floor(rng() * (H.length - 6)) : -1
+  const fragmentHero = rare ? companions[Math.floor(rng() * companions.length)].id : -1
   if (rare) {
     a.bag[8]++
     a.bag[2] += C.economy.bossShards
@@ -475,6 +477,7 @@ export function settle(a: Save, run: RecordInput, stars: number) {
 export const storageKey = 'north.sunspire.v2'
 export function newPlayer() {
   const player = fresh()
+  player.choosing = true
   player.settings.th = /^th(-|$)/i.test(globalThis.navigator?.language ?? '')
   return player
 }
@@ -485,6 +488,8 @@ export function load(db: Storage): Save {
 export function parseSave(raw: string): Save {
   const saved = JSON.parse(raw)
   if (![1, 2].includes(saved?.version)) throw Error('Save version')
+  // Saves predating Rogue have no fragment counter for hero 18.
+  if (Array.isArray(saved.fragments) && saved.fragments.length === 18) saved.fragments.push(0)
   const defaults = fresh()
   const a: Save = playerSave.parse({
     ...saved,

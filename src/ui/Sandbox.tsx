@@ -206,7 +206,7 @@ export default function Sandbox() {
             </div>
             <div className="heroart flex">
               <span className="model">
-                <img src={attack ? art.sprites[model].attack : art.sprites[model].body} />
+                <img src={(attack && art.sprites[model].attack) || art.sprites[model].body} />
               </span>
             </div>
           </>

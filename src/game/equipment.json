@@ -4,7 +4,7 @@
     "set": 0,
     "slot": 0,
     "icon": 0,
-    "jobs": [0, 1],
+    "jobs": [0, 1, 6],
     "stat": "atk",
     "base": 24
   },
@@ -112,7 +112,7 @@
     "set": 2,
     "slot": 0,
     "icon": 0,
-    "jobs": [0, 1],
+    "jobs": [0, 1, 6],
     "stat": "atk",
     "base": 24
   },

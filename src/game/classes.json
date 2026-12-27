@@ -1,8 +1,8 @@
 [
   {
     "id": 0,
-    "name": "Guardian",
-    "thai": "ผู้พิทักษ์",
+    "name": "Paladin",
+    "thai": "พาลาดิน",
     "hp": 1450,
     "atk": 86,
     "def": 105,
@@ -21,8 +21,8 @@
   },
   {
     "id": 1,
-    "name": "Bladefighter",
-    "thai": "นักดาบ",
+    "name": "Warrior",
+    "thai": "นักรบ",
     "hp": 1070,
     "atk": 118,
     "def": 67,
@@ -41,8 +41,8 @@
   },
   {
     "id": 2,
-    "name": "Marksman",
-    "thai": "นักแม่นธนู",
+    "name": "Ranger",
+    "thai": "เรนเจอร์",
     "hp": 860,
     "atk": 109,
     "def": 48,
@@ -61,7 +61,7 @@
   },
   {
     "id": 3,
-    "name": "Arcanist",
+    "name": "Mage",
     "thai": "จอมเวท",
     "hp": 820,
     "atk": 127,
@@ -81,8 +81,8 @@
   },
   {
     "id": 4,
-    "name": "Oracle",
-    "thai": "ผู้พยากรณ์",
+    "name": "Priest",
+    "thai": "นักบวช",
     "hp": 890,
     "atk": 98,
     "def": 56,
@@ -101,8 +101,8 @@
   },
   {
     "id": 5,
-    "name": "Summoner",
-    "thai": "ผู้อัญเชิญ",
+    "name": "Incanter",
+    "thai": "ผู้ร่ายมนตร์",
     "hp": 930,
     "atk": 110,
     "def": 50,
@@ -118,5 +118,25 @@
     },
     "icons": [14, 9, 8],
     "pathThai": ["ผู้เรียกภูต", "ผู้ผูกวิญญาณ"]
+  },
+  {
+    "id": 6,
+    "hp": 960,
+    "atk": 112,
+    "def": 54,
+    "interval": 1.2,
+    "ranged": 0,
+    "path1": "Assassin",
+    "path2": "Nightblade",
+    "skills": [4, 10, 7],
+    "passive": "Ambush · +10% critical chance",
+    "passiveThai": "ซุ่มโจมตี · โอกาสคริติคอล +10%",
+    "trait": {
+      "critical": 0.1
+    },
+    "icons": [0, 14, 13],
+    "pathThai": ["นักฆ่า", "คมมีดราตรี"],
+    "name": "Rogue",
+    "thai": "โจร"
   }
 ]
