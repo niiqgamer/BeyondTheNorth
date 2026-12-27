@@ -159,6 +159,13 @@ export function fresh(now = Date.now()): Save {
   for (const id of [0, 1, 2, 3, 4, 6, 7, 12, 18, 24, 16, 29]) makeItem(a, id, 1 + (id % 3), () => 0.5)
   return a
 }
+export function campaignStage(
+  a: Save,
+  difficulty = a.records.find((x) => x.run.mode === 'campaign')?.run.diff ?? 0,
+) {
+  const index = Math.min(maps.length - 1, a.stars[difficulty].filter(Boolean).length)
+  return { difficulty, index }
+}
 export const party = (a: Save) => a.parties[a.preset]
 export const owned = (a: Save) =>
   Object.keys(a.heroes)
