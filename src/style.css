@@ -484,32 +484,35 @@ header {
 .figure:hover img {
   filter: drop-shadow(0 0 10px #ffeb99);
 }
-.fig0 {
-  left: 16%;
-  bottom: 26%;
-  height: 37%;
-}
-.fig1 {
-  left: 26%;
-  bottom: 30%;
-  height: 42%;
-}
-.fig2 {
-  left: 35%;
-  bottom: 18.5%;
-  height: 48%;
-  z-index: 3;
-}
-.fig3 {
-  left: 46%;
+/* A wedge centred on the floor compass: the leader in front, each pair a step back. */
+.fig0,
+.fig4 {
   bottom: 27%;
-  height: 49%;
+  height: 43%;
+}
+.fig1,
+.fig3 {
+  bottom: 23.5%;
+  height: 46%;
   z-index: 1;
 }
+.fig0 {
+  left: 28%;
+}
+.fig1 {
+  left: 39%;
+}
+.fig2 {
+  left: 50%;
+  bottom: 19.5%;
+  height: 49%;
+  z-index: 2;
+}
+.fig3 {
+  left: 61%;
+}
 .fig4 {
-  left: 73%;
-  bottom: 24%;
-  height: 43%;
+  left: 72%;
 }
 .hovername {
   position: absolute;
