@@ -1,3 +1,4 @@
+import { activeSlots } from './combat'
 import { z } from 'zod'
 import C from './config.json'
 import H from './heroes.json'
@@ -44,8 +45,8 @@ export function validate() {
     keyed.extend({
       name: z.string(),
       thai: z.string(),
-      icons: z.array(index(art.items)).length(4),
-      skills: z.array(index(S)).length(4),
+      icons: z.array(index(art.items)).length(activeSlots.length),
+      skills: z.array(index(S)).length(activeSlots.length),
       atk: pos,
       hp: pos,
       def: pos,

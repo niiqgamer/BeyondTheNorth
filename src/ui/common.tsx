@@ -1,3 +1,4 @@
+import { activeSlots, signatureSlot } from '../game/combat'
 import { translator } from '../game/i18n'
 import React, { createContext, useContext } from 'react'
 import { ChevronLeft, Home, X, Plus } from 'lucide-react'
@@ -311,18 +312,20 @@ export function effectName(effect: string, th: boolean) {
   return effectLabels[effect]?.[+th] ?? effect
 }
 export function SkillInfo({ id, slot }: { id: number; slot: number }) {
-  const { a, local } = useGame(),
+  const { a, local, t } = useGame(),
     s = S[J[H[id].job].skills[slot]],
     h = a.heroes[id]
   return (
     <div className="skillinfo">
+      <small>{t(activeSlots[slot])}</small>
+      <br />
       <b>
         {local(s)} · Lv. {h.skills[slot] + 1}
       </b>{' '}
       <span>
         {effectName(s.effect, a.settings.th)} ·{' '}
-        {Math.round(skillRatio(s.power, h.skills[slot], h.awake && slot === 3) * 100)}% · {s.mana} MP ·{' '}
-        {s.cd}s
+        {Math.round(skillRatio(s.power, h.skills[slot], h.awake && slot === signatureSlot) * 100)}% ·{' '}
+        {s.mana} MP · {s.cd}s
       </span>
     </div>
   )

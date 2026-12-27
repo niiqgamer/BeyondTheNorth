@@ -84,7 +84,7 @@ export function recruit(a: Save, id: number) {
     limit: 0,
     awake: false,
     path: 0,
-    skills: [0, 0, 0, 0],
+    skills: [0, 0, 0],
     star: false,
     lock: false,
   }

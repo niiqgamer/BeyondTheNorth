@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { fresh } from '../src/game/account'
+import { fresh, parseSave } from '../src/game/account'
 import { Battle, enter } from '../src/game/battle'
 
 function setup() {
@@ -47,6 +47,7 @@ test('AI checks conditions before priority and falls back to eligible skills', (
   for (const skill of skills) skill.cooldown_remaining = 0
   skills[0].conditions = ['injured']
   skills[0].priority = 20
+  b.ult = true
   skills[2].priority = 10
   b.step()
   assert.deepEqual(starts, [[1, 0, 2]])
@@ -157,4 +158,37 @@ test('MC follows the party leader across formation changes and AUTO resumes on t
   b.command('auto')
   b.step()
   assert.equal(mc.state, 'CASTING')
+})
+
+test('party and enemy slot names include one normal attack and three active skills', () => {
+  const { b } = setup()
+  for (const unit of b.units) {
+    assert.deepEqual(
+      [unit.basic, ...unit.skills].map(({ slot, slotName }) => [slot, slotName]),
+      [
+        [-1, 'Normal Attack'],
+        [0, 'Basic Skill'],
+        [1, 'Upper Skill'],
+        [2, 'Signature Skill'],
+      ],
+    )
+  }
+})
+
+test('legacy saves migrate both Upper ranks and replay commands exactly once', () => {
+  const a = fresh()
+  const run = enter(a, 0)!
+  a.heroes[a.lead].skills = [1, 2, 4, 5]
+  for (const u of run.team) u.levels = [1, 4, 2, 5]
+  run.commands = [0, 1, 2, 3].map((slot) => ({ kind: 'cast', tick: slot + 1, who: 0, slot }))
+  a.records.push({ run, win: false, stars: 0 })
+  const migrated = parseSave(JSON.stringify(a))
+  assert.deepEqual(migrated.heroes[a.lead].skills, [1, 4, 5])
+  const replay = migrated.records[0].run
+  assert.deepEqual(replay.team[0].levels, [1, 4, 5])
+  assert.deepEqual(
+    replay.commands.map((c) => c.slot),
+    [0, 1, 1, 2],
+  )
+  assert.deepEqual(parseSave(JSON.stringify(migrated)).records, migrated.records)
 })

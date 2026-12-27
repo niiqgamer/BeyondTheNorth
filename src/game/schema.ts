@@ -6,7 +6,11 @@ const index = (list: unknown[]) => natural.max(list.length - 1)
 const profile = natural.max(5)
 const hero = index(H)
 const name = z.string().trim().min(1).max(16)
-const skills = z.array(natural.max(5)).length(4)
+// Legacy saves had two Upper skills. Keep the higher rank and move Signature to slot 2.
+const ranks = z.array(natural.max(5)).min(3).max(4)
+function currentRanks(values: number[]) {
+  return values.length === 4 ? [values[0], Math.max(values[1], values[2]), values[3]] : values
+}
 const heroProgress = z.object({
   id: hero,
   level: z.int().min(1).max(45),
@@ -17,7 +21,7 @@ const heroProgress = z.object({
   limit: natural.max(5),
   awake: z.boolean(),
   path: natural.max(2),
-  skills,
+  skills: ranks.transform(currentRanks),
   star: z.boolean(),
   lock: z.boolean(),
 })
@@ -37,7 +41,8 @@ const unit = z.object({
   dye: z.number().default(0),
   job: index(J),
   element: index(C.elements),
-  levels: skills,
+  level: natural.max(45).default(0),
+  levels: ranks,
   boss: z.literal(false),
   awake: z.boolean(),
   atk: natural,
@@ -54,25 +59,40 @@ const cmd = z
     slot: natural.max(3).optional(),
   })
   .refine((x) => x.kind !== 'cast' || (x.slot !== undefined && x.who < 5))
-const battle = z.object({
-  id: natural,
-  seed: natural,
-  mcId: natural.max(4).optional(),
-  config: z
-    .object({
-      wave: z.enum(['keep', 'reset']).optional(),
-      wipe: z.enum(['keep', 'reset']).optional(),
-    })
-    .optional(),
-  stage: index(maps),
-  diff: index(C.difficulty),
-  mode: z.enum(['campaign', 'tower', 'gold', 'ore']),
-  team: z.array(unit).length(5),
-  scale: z.number().positive(),
-  auto: z.boolean(),
-  ult: z.boolean(),
-  commands: z.array(cmd),
-})
+const battle = z
+  .object({
+    id: natural,
+    seed: natural,
+    mcId: natural.max(4).optional(),
+    config: z
+      .object({
+        wave: z.enum(['keep', 'reset']).optional(),
+        wipe: z.enum(['keep', 'reset']).optional(),
+      })
+      .optional(),
+    stage: index(maps),
+    diff: index(C.difficulty),
+    mode: z.enum(['campaign', 'tower', 'gold', 'ore']),
+    team: z.array(unit).length(5),
+    scale: z.number().positive(),
+    auto: z.boolean(),
+    ult: z.boolean(),
+    commands: z.array(cmd),
+  })
+  .refine(
+    (run) =>
+      run.team.every((u) => u.levels.length === run.team[0].levels.length) &&
+      run.commands.every((c) => c.slot === undefined || c.slot < run.team[0].levels.length),
+  )
+  .transform((run) => {
+    if (run.team[0].levels.length === 4) {
+      for (const u of run.team) u.levels = currentRanks(u.levels)
+      for (const c of run.commands) {
+        if (c.kind === 'cast' && c.slot !== undefined && c.slot >= 2) c.slot--
+      }
+    }
+    return run
+  })
 const settings = z.object({
   th: z.boolean(),
   music: natural.max(100),

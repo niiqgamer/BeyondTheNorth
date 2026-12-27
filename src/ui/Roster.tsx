@@ -394,14 +394,14 @@ export function Heroes() {
           {tab === 1 && (
             <>
               <small>{t(j.passive, j.passiveThai)}</small>
-              {[0, 1, 2, 3].map((i) => (
+              {j.skills.map((_, i) => (
                 <div className="col" key={i}>
                   <SkillInfo id={id} slot={i} />
                   {trainButton('skill', t('upgrade'), i, h.skills[i] >= 5)}
                 </div>
               ))}
               <small>
-                {t('basic_attack_100_every')}
+                {t('Normal Attack')} · {t('attack_interval')}
                 {j.interval}s
               </small>
             </>
