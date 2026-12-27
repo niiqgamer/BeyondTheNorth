@@ -158,7 +158,7 @@ export class Scene {
       alpha = Math.max(0, 1 - age / 9)
       angle = -dir * age * 0.105
     }
-    if (u.state === 'stun') angle = -dir * 0.1
+    if (u.state === 'CC_LOCKED') angle = -dir * 0.1
     const a = art.sprites[u.art]
     return {
       id: u.id,
@@ -220,7 +220,13 @@ export class Scene {
       }
       this.vfx.push(e)
     }
-    this.vfx = this.vfx.filter((e) => t - e.tick < 24).slice(-60)
+    // Discard cancelled windups even when multiple simulation ticks ran between draws.
+    for (const [id, move] of this.moves) {
+      if (t < move.tick + move.n && b.units[id]?.pending?.started !== move.tick) this.moves.delete(id)
+    }
+    this.vfx = this.vfx
+      .filter((e) => t - e.tick < 24 && (e.type !== 'swing' || this.moves.get(e.from) === e))
+      .slice(-60)
     const actors = b.units
       .map((u) => this.frame(u, t))
       .filter((f) => f.alpha > 0)

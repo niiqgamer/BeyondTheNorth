@@ -57,6 +57,13 @@ const cmd = z
 const battle = z.object({
   id: natural,
   seed: natural,
+  mcId: natural.max(4).optional(),
+  config: z
+    .object({
+      wave: z.enum(['keep', 'reset']).optional(),
+      wipe: z.enum(['keep', 'reset']).optional(),
+    })
+    .optional(),
   stage: index(maps),
   diff: index(C.difficulty),
   mode: z.enum(['campaign', 'tower', 'gold', 'ore']),

@@ -23,7 +23,7 @@ export default function Fight({
   const [ready, setReady] = useState(false),
     [error, fail] = useState(false)
   const [, refresh] = useState(0),
-    [selected, select] = useState(0),
+    [selected, select] = useState(b.mcId),
     [paused, pause] = useState(false),
     [log, show] = useState(false)
   const [ended, end] = useState(false),
@@ -200,6 +200,7 @@ export default function Fight({
         <div className="spacer" />
         {!replay && (
           <>
+            <small>MC</small>
             <button className={'btn ' + (b.auto ? 'on' : '')} onClick={() => control('auto')}>
               {t('auto')}
             </button>
@@ -234,6 +235,7 @@ export default function Fight({
           >
             <Portrait id={u.art} size={76} />
             <small>
+              {u.id === b.mcId ? 'MC · ' : ''}
               {u.hp}/{u.max}
             </small>
             <Line n={u.hp} total={u.max} />
@@ -243,13 +245,13 @@ export default function Fight({
         <div className="spacer" />
         {J[hero.job].skills.map((sid, i) => {
           const k = S[sid],
-            cd = Math.ceil((hero.cd[i] - b.tick) / fps)
+            cd = Math.ceil(hero.skills[i].cooldown_remaining / fps)
           return (
             <button
               className="cast"
               key={sid}
               onClick={() => b.command('cast', selected, i)}
-              disabled={replay || !b.ready(hero, i)}
+              disabled={replay || !b.canQueue(hero, i)}
               title={
                 local(k) +
                 ' · ' +
