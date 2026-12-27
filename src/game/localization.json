@@ -247,6 +247,10 @@
     "Rotate your device for landscape play",
     "หมุนอุปกรณ์เพื่อเล่นในแนวนอน"
   ],
+  "delete_save": ["Delete save", "ลบเซฟ"],
+  "delete_warning": ["This permanently removes all progress and settings from this browser. Export your save first if you want to keep it. You will return to character selection.", "ความคืบหน้าและการตั้งค่าทั้งหมดในเบราว์เซอร์นี้จะถูกลบถาวร หากต้องการเก็บไว้ ให้สำรองเซฟก่อน เมื่อลบแล้วจะกลับไปหน้าเลือกตัวละคร"],
+  "confirm_delete": ["Permanently delete", "ยืนยันลบถาวร"],
+  "delete_failed": ["Could not delete your save. Check browser storage permissions.", "ลบเซฟไม่ได้ โปรดตรวจสอบสิทธิ์การจัดเก็บข้อมูลของเบราว์เซอร์"],
   "backup": ["Export save", "สำรองเซฟ"],
   "restore": ["Import save", "นำเข้าเซฟ"],
   "bad_save": ["This save is damaged or incompatible.", "ไฟล์เซฟเสียหายหรือเป็นรุ่นที่ไม่รองรับ"],
