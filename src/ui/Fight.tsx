@@ -150,6 +150,8 @@ export default function Fight({
         <Particles count={17} />
         {b.units
           .filter((u) => u.hp > 0)
+          // Nearer units take the tap where two overlap.
+          .sort((u, v) => position(u).y - position(v).y)
           .map((u) => {
             const { x, y, height } = position(u)
             return (
@@ -271,12 +273,12 @@ export default function Fight({
                   onClick={() => b.command('focus', u.id)}
                   title={stats + ' · ' + t(u.basic.slotName) + ' ' + u.interval + 's'}
                 >
-                  <Portrait id={u.art} size={104} />
-                  <strong>{name}</strong>
+                  <Portrait id={u.art} size={112} />
                   <small>
                     {mc ? 'MC ' : ''}
                     {u.level > 0 && 'Lv.' + u.level}
                   </small>
+                  <strong>{name}</strong>
                   <Line n={u.hp} total={u.max} />
                   <Line n={u.mp} total={100} mp />
                 </button>

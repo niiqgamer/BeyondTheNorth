@@ -22,6 +22,8 @@ Two front positions gain 23% defense, the middle holds a flexible role, and two 
 
 Ten two-wave stages lead through Thornwood and the abbey. The Verdant Wyrm and the King of Cinders enter a more dangerous second phase below half health. Complete the previous stage and the same stage on the previous difficulty to advance. The three stars reward victory, five survivors, and finishing before 60 seconds. The time limit is 120 simulated seconds. Speed controls change playback speed. Auto repeat spends new stamina each time and stops on defeat, insufficient stamina or cancellation.
 
+Idle treasure gathers for up to 24 hours, also while the game is closed. The heap in the lobby grows with the time since the last collection. The furthest cleared Normal stage sets its gold and ore. Rates and the limit are in `idle` in `config.json`.
+
 The Tower cycles encounter groups and increases enemy power each floor. The treasury and mine give extra gold or ore. An unused companion can scout for one minute. Guild founding is a local progression activity. Once the guild is founded, each win earns five marks. Boss sigils can also be exchanged for five marks apiece. Spend marks on star shards. No other players are represented.
 
 ## Economy

@@ -22,6 +22,8 @@ import {
   draw,
   dismantle,
   regenerate,
+  idleLoot,
+  collectIdle,
   unlock,
   suggest,
   owned,
@@ -310,6 +312,35 @@ test('each starting profile leads all presets, saves and controls the campaign M
     assert.equal(mc.job, H[id].job)
     assert.equal(simulate(run).result, 'win')
   }
+})
+
+test('idle treasure grows with time, stops at the limit and pays once', () => {
+  const now = Date.now()
+  const a = fresh(now)
+  assert.equal(idleLoot(a, now).gold, 0)
+  assert.equal(collectIdle(a, now), false)
+  const hour = 3600000
+  const amounts = [1, 5, C.idle.hours].map((h) => idleLoot(a, now + h * hour).gold)
+  assert.ok(amounts[0] > 0 && amounts[0] < amounts[1] && amounts[1] < amounts[2])
+  assert.deepEqual(idleLoot(a, now + 90 * hour), idleLoot(a, now + C.idle.hours * hour))
+  // Clearing later stages raises the rate.
+  const veteran = fresh(now)
+  veteran.stars[0].fill(3)
+  assert.ok(idleLoot(veteran, now + hour).gold > amounts[0])
+  const { gold, crystal, bag } = structuredClone(a)
+  const loot = idleLoot(a, now + 5 * hour)
+  assert.ok(collectIdle(a, now + 5 * hour))
+  assert.equal(a.gold, gold + loot.gold)
+  assert.equal(a.crystal, crystal + loot.crystal)
+  for (const [item, n] of loot.goods) assert.equal(a.bag[item], bag[item] + n)
+  assert.equal(collectIdle(a, now + 5 * hour), false)
+  assert.equal(parseSave(JSON.stringify({ ...a, idle: now })).idle, now)
+  // Older saves start empty, and a clock that ran ahead cannot lock the treasure.
+  const { idle, ...older } = a
+  assert.ok(parseSave(JSON.stringify(older)).idle >= now)
+  assert.ok(idle <= now + 5 * hour)
+  regenerate(a, now)
+  assert.equal(a.idle, now)
 })
 
 test('pre-Rogue saves keep progress and can switch to Rogue and back', () => {

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Swords } from 'lucide-react'
 import { C, maps } from '../game/data'
 import { accountLevel, campaignStage, need, teamPower, party, progress } from '../game/account'
+import { Hoard } from './Hoard'
 import { Icon, Line, Model, Particles, Portrait, Resources, useGame, type Page } from './common'
 
 export function Lobby() {
@@ -22,7 +23,8 @@ export function Lobby() {
       </button>
     )
   }
-  const order = [team[2], team[1], a.lead, team[0], team[3]]
+  // Three behind, then the front liner and the leader. Everyone looks towards the treasure.
+  const order = [team[2], team[1], team[3], team[0], a.lead]
   return (
     <section className="lobby">
       <div className="sunbeams" />
@@ -42,13 +44,14 @@ export function Lobby() {
             key={id}
             onClick={() => go('heroes', id)}
           >
-            <Model id={id} flip={i > 2} />
+            <Model id={id} grounded />
             <span className="hovername">
               {name(id)} · Lv. {a.heroes[id].level}
             </span>
           </button>
         ))}
       </div>
+      <Hoard />
       <Particles count={57} />
       <div className="party-strip">
         {[a.lead, ...team].map((id) => {
@@ -63,8 +66,8 @@ export function Lobby() {
               onClick={() => (lead ? go('profile') : go('heroes', id))}
             >
               <Portrait id={id} size={lead ? 130 : 105} />
-              <strong>{name(id)}</strong>
               <b>Lv. {lead ? accountLevel(a) : hero.level}</b>
+              <strong>{name(id)}</strong>
               <Line n={lead ? a.xp % 200 : hero.xp} total={lead ? 200 : need(hero)} mp={lead} />
             </button>
           )

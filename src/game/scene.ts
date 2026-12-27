@@ -5,42 +5,75 @@ import { art } from './assets'
 import { sound } from './audio'
 import type { Application, Sprite, Texture } from 'pixi.js'
 
+// Ground contact points. Both painted floors start above y 610 and the unit cards start below y 770.
+// The two front slots lead, the middle slot fills the gap and the back pair mirrors the front.
 const allied = [
-  [487, 507],
-  [570, 687],
-  [315, 593],
-  [116, 502],
-  [164, 704],
+  [520, 626],
+  [652, 738],
+  [396, 684],
+  [158, 628],
+  [258, 742],
 ]
 const foes = [
-  [1090, 554],
-  [1286, 666],
-  [1435, 508],
-  [1000, 704],
-  [1325, 568],
+  [1086, 628],
+  [962, 740],
+  [1236, 686],
+  [1442, 630],
+  [1356, 744],
 ]
 const colors = ['#ff9e59', '#7ee6ff', '#a7e277', '#84ffce', '#fbd868', '#fff5bb', '#dc9aff', '#b7aeff']
 const ease = (v: number) => v * v * (3 - 2 * v)
+// Units shrink as they step away from the viewer.
+const depth = (y: number) => 0.9 + ((y - 625) / 115) * 0.13
+const size = (u: Unit) => (u.boss ? 520 : u.enemy ? 292 : u.art === 9 ? 318 : 290)
 export function position(u: Unit) {
-  const [x, y] = u.boss ? [1130, 633] : (u.enemy ? foes : allied)[u.slot]
-  const height = u.boss ? 410 : u.enemy ? 230 : u.art === 9 ? 275 : 247
-  return { x, y, height }
+  const [x, y] = u.boss ? [1322, 664] : (u.enemy ? foes : allied)[u.slot]
+  const [, bottom, , top] = art.sprites[u.art].stand
+  return { x, y, height: (size(u) * depth(y) * (bottom - top)) / 100 }
 }
 type Frame = {
   id: number
   url: string
   x: number
   y: number
+  /* Floor line under the unit. y rises above it during a leap. */
+  ground: number
   height: number
+  stretch: number
+  foot: number[]
   alpha: number
   angle: number
   flash: boolean
 }
-type Sheet = { img: HTMLImageElement | HTMLCanvasElement; texture?: Texture }
+type Sheet = {
+  img: HTMLImageElement | HTMLCanvasElement
+  shade: HTMLCanvasElement
+  texture?: Texture
+  shadeTexture?: Texture
+}
+// A small blurred silhouette. The browser smooths it further when it is stretched over the floor.
+function silhouette(img: Sheet['img']) {
+  const shade = document.createElement('canvas')
+  shade.width = Math.round(img.width / 5)
+  shade.height = Math.round(img.height / 5)
+  const c = shade.getContext('2d')!
+  c.filter = 'blur(3px)'
+  c.drawImage(img, 0, 0, shade.width, shade.height)
+  c.filter = 'none'
+  c.globalCompositeOperation = 'source-in'
+  c.fillStyle = '#0c0a18'
+  c.fillRect(0, 0, shade.width, shade.height)
+  return shade
+}
+const castLength = 0.3
+const castAlpha = 0.55
 export class Scene {
   private bank = new Map<string, Sheet>()
   private app?: Application
   private sprites: Sprite[] = []
+  private casts: Sprite[] = []
+  private lean: number
+  private stretch = 1
   private shadows: HTMLElement[]
   private cursor = 0
   private dead = false
@@ -59,6 +92,8 @@ export class Scene {
   ) {
     this.shadows = Array.from(canvas.parentElement!.querySelectorAll<HTMLElement>('.shadow'))
     this.ctx = overlay.getContext('2d')!
+    // Sunlight enters the forest from the left, moonlight enters the abbey from the right.
+    this.lean = maps[b.run.stage].env === 'forest' ? 0.24 : -0.24
   }
   async init() {
     const stage = maps[this.b.run.stage]
@@ -82,8 +117,8 @@ export class Scene {
           const c = surface.getContext('2d')!
           c.filter = 'hue-rotate(' + dyed.dye + 'deg)'
           c.drawImage(img, 0, 0)
-          this.bank.set(url, { img: surface })
-        } else this.bank.set(url, { img })
+          this.bank.set(url, { img: surface, shade: silhouette(surface) })
+        } else this.bank.set(url, { img, shade: silhouette(img) })
       }),
     )
     if (this.dead) return
@@ -108,24 +143,30 @@ export class Scene {
         return
       }
       this.app = app
-      for (const sheet of this.bank.values()) sheet.texture = Texture.from(sheet.img, true)
-      for (let i = 0; i < 10; i++) {
-        const sprite = new Sprite()
-        sprite.anchor.set(0.5, 1)
-        this.sprites.push(sprite)
-        app.stage.addChild(sprite)
+      for (const sheet of this.bank.values()) {
+        sheet.texture = Texture.from(sheet.img, true)
+        sheet.shadeTexture = Texture.from(sheet.shade, true)
+      }
+      // Every cast shadow lies on the floor, beneath all of the units.
+      for (const layer of [this.casts, this.sprites]) {
+        for (let i = 0; i < 10; i++) layer.push(app.stage.addChild(new Sprite()))
       }
     } else this.fallback = this.canvas.getContext('2d')!
   }
   destroy() {
     this.dead = true
     this.app?.destroy(false, { children: true })
-    for (const s of this.bank.values()) s.texture?.destroy(true)
+    for (const s of this.bank.values()) {
+      s.texture?.destroy(true)
+      s.shadeTexture?.destroy(true)
+    }
     this.bank.clear()
   }
   private frame(u: Unit, t: number): Frame {
-    let { x, y, height } = position(u)
+    let { x, y: ground } = position(u)
     let angle = 0,
+      lift = 0,
+      stretch = 1,
       alpha = 1,
       attack = false
     const m = this.moves.get(u.id),
@@ -144,13 +185,13 @@ export class Scene {
             ? ease((p - 0.35) / 0.57)
             : 1 - ease(Math.min(1, Math.max(0, (t - m.tick - m.n - 1) / 6)))
       if (melee && dest) {
-        x += (dest.x - x - dir * (u.boss ? 225 : 158)) * release
-        y += (dest.y - y + 8) * release - Math.sin(Math.max(0, release) * Math.PI) * 32
+        x += (dest.x - x - dir * (u.boss || target.boss ? 265 : 178)) * release
+        ground += (dest.y - ground + 6) * release
+        lift = Math.sin(Math.max(0, release) * Math.PI) * 18
       } else x += dir * release * 28
       attack = p > 0.38 && t < m.tick + m.n + 4
-      if (attack && !u.enemy) height *= 0.84
       if (u.enemy) angle = dir * release * 0.12
-    } else y += Math.sin(t * 0.12 + u.slot * 3) * 2.6
+    } else if (u.hp) stretch += Math.sin(t * 0.12 + u.slot * 3) * 0.008 // Breathe with both feet planted.
     if (age < 5) {
       x -= dir * 14 * Math.sin(age * 0.63)
       angle -= dir * 0.085 * Math.sin(age * 0.63)
@@ -161,12 +202,16 @@ export class Scene {
     }
     if (u.state === 'CC_LOCKED') angle = -dir * 0.1
     const a = art.sprites[u.art]
+    const lunge = attack && a.attack && a.lunge
     return {
       id: u.id,
-      url: attack && a.attack ? a.attack : a.body,
+      url: lunge ? a.attack! : a.body,
       x,
-      y,
-      height,
+      y: ground - lift,
+      ground,
+      height: size(u) * depth(ground) * (attack && !u.enemy ? 0.84 : 1),
+      stretch,
+      foot: lunge || a.stand,
       angle,
       alpha,
       flash: age < 2,
@@ -175,12 +220,24 @@ export class Scene {
   private paint(frames: Frame[]) {
     if (this.app) {
       for (const [i, sprite] of this.sprites.entries()) {
-        const f = frames[i]
-        sprite.visible = !!f
+        const f = frames[i],
+          cast = this.casts[i]
+        sprite.visible = cast.visible = !!f
         if (!f) continue
-        sprite.texture = this.bank.get(f.url)!.texture!
+        const sheet = this.bank.get(f.url)!
+        const [footX, footY] = f.foot
+        cast.texture = sheet.shadeTexture!
+        cast.anchor.set(footX / 100, footY / 100)
+        cast.position.set(f.x, f.ground)
+        const unit = f.height / cast.texture.height
+        cast.scale.set(unit / this.stretch, -unit * Math.hypot(castLength, this.lean))
+        cast.skew.x = Math.atan2(this.lean, castLength)
+        cast.alpha = f.alpha * castAlpha
+        sprite.texture = sheet.texture!
+        sprite.anchor.set(footX / 100, footY / 100)
         sprite.position.set(f.x, f.y)
-        sprite.scale.set(f.height / sprite.texture.height)
+        const scale = f.height / sprite.texture.height
+        sprite.scale.set(scale / this.stretch, scale * f.stretch)
         sprite.rotation = f.angle
         sprite.alpha = f.alpha
         sprite.tint = f.flash ? 0xff947d : 0xffffff
@@ -189,15 +246,27 @@ export class Scene {
     } else if (this.fallback) {
       const c = this.fallback
       c.clearRect(0, 0, 1600, 900)
-      for (const f of frames) {
-        const img = this.bank.get(f.url)!.img
-        const w = (f.height * img.width) / img.height
-        c.save()
-        c.translate(f.x, f.y)
-        c.rotate(f.angle)
-        c.globalAlpha = f.alpha
-        c.drawImage(img, -w / 2, -f.height, w, f.height)
-        c.restore()
+      for (const cast of [true, false]) {
+        for (const f of frames) {
+          const { img, shade } = this.bank.get(f.url)!
+          const w = (f.height * img.width) / img.height / this.stretch
+          c.save()
+          c.translate(f.x, cast ? f.ground : f.y)
+          if (cast) c.transform(1, 0, -this.lean, -castLength, 0, 0)
+          else {
+            c.rotate(f.angle)
+            c.scale(1, f.stretch)
+          }
+          c.globalAlpha = f.alpha * (cast ? castAlpha : 1)
+          c.drawImage(
+            cast ? shade : img,
+            (-w * f.foot[0]) / 100,
+            (-f.height * f.foot[1]) / 100,
+            w,
+            f.height,
+          )
+          c.restore()
+        }
       }
     }
   }
@@ -205,6 +274,8 @@ export class Scene {
     const b = this.b,
       c = this.ctx
     let quake = 0
+    // The 16:9 plane fills wider and narrower screens. Undo that stretch for the units.
+    this.stretch = (this.canvas.clientWidth / this.canvas.clientHeight) * (9 / 16) || 1
     for (; this.cursor < b.events.length; this.cursor++) {
       const e = b.events[this.cursor]
       if (e.type === 'wave') {
@@ -237,21 +308,25 @@ export class Scene {
     const actors = b.units
       .map((u) => this.frame(u, t))
       .filter((f) => f.alpha > 0)
-      .sort((a, b) => a.y - b.y)
+      .sort((a, b) => a.ground - b.ground)
     for (const [i, shadow] of this.shadows.entries()) {
       const f = actors[i]
       shadow.style.opacity = String(f?.alpha ?? 0)
       if (!f) continue
       shadow.style.left = f.x / 16 + '%'
-      shadow.style.top = f.y / 9 + '%'
-      shadow.style.scale = b.units[f.id].boss ? '1.65' : '1'
+      shadow.style.top = f.ground / 9 + '%'
+      const { width, height } = this.bank.get(f.url)!.img
+      const spread = Math.max(120, ((f.height * width) / height) * (f.foot[2] / 100) * 1.35)
+      shadow.style.width = spread / 16 / this.stretch + '%'
+      shadow.style.height = (spread * 0.24) / 9 + '%'
     }
     this.paint(actors)
     c.clearRect(0, 0, 1600, 900)
     if (b.result) return
-    for (const { id, x, y, height } of actors) {
+    for (const { id, x, y } of actors) {
       const u = b.units[id]
       if (!u.hp) continue
+      const { height } = position(u)
       if (u.shield > 0) {
         c.strokeStyle = '#8be4ff'
         c.lineWidth = 2
