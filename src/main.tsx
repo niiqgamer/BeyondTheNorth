@@ -1,7 +1,7 @@
 import { translator } from './game/i18n'
 import { createRoot } from 'react-dom/client'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
-import { newPlayer, load, persist, regenerate } from './game/account'
+import { newPlayer, load, persist, regenerate, storageKey } from './game/account'
 import { enter, type RecordInput } from './game/battle'
 import { configure } from './game/audio'
 import { ctx, type Page, type Context, art } from './ui/common'
@@ -84,6 +84,24 @@ function App() {
     set(draft)
     return true
   }
+  const deleteSave = () => {
+    // The normal update path would immediately write a replacement save.
+    try {
+      localStorage.removeItem(storageKey)
+    } catch {
+      return false
+    }
+    const player = newPlayer()
+    player.settings.th = current.current.settings.th
+    broken = false
+    current.current = player
+    set(player)
+    setHero(player.lead)
+    setFight(undefined)
+    nav(['lobby'])
+    toast('')
+    return true
+  }
   const start: Context['start'] = (i, diff = 0, mode = 'campaign', record, repeating = false) => {
     let run = record
     if (
@@ -129,7 +147,7 @@ function App() {
   }, [page])
   const title = t('beyond_the_north')
   return (
-    <ctx.Provider value={{ a, go, back, hero, setHero, update, start, toast: message }}>
+    <ctx.Provider value={{ a, go, back, hero, setHero, update, deleteSave, start, toast: message }}>
       <main
         style={{ ...size, backgroundImage: 'url(' + art.scenes.lobby + ')' }}
         className={a.settings.low ? 'low' : ''}

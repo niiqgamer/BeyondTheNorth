@@ -39,7 +39,7 @@ try {
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   const address = 'http://127.0.0.1:' + server.address().port + prefix
-  for (const mode of ['pages', 'offline']) {
+  for (const mode of ['pages', 'file']) {
     const page = await browser.newPage({ locale: 'th-TH' })
     page.setDefaultTimeout(20000)
     const failures = []
@@ -50,21 +50,54 @@ try {
     if (mode === 'pages') {
       await page.goto(address)
     } else {
-      // No origin, storage, or secondary HTTP requests are available in this check.
-      await page.route('**/*', (route) => {
-        failures.push(route.request().url().slice(0, 120))
+      // An extracted ZIP must run from disk without any HTTP requests.
+      await page.route(/^https?:/, (route) => {
+        failures.push(route.request().url())
         return route.abort()
       })
       await page.context().setOffline(true)
-      await page.setContent(await readFile('dist/Beyond-the-North.html', 'utf8'))
+      await page.goto(new URL('../index.html', import.meta.url).href)
     }
-    await page.getByRole('button', {name: /Rogue/}).click()
-    await page.getByRole('button', {name: 'เริ่มผจญภัย'}).click()
+    await page.getByRole('button', { name: /Rogue/ }).click()
+    await page.getByRole('button', { name: 'เริ่มผจญภัย' }).click()
     await page.locator('.lobby').waitFor()
     await page.evaluate(async () => {
       await Promise.all([...document.images].map((img) => img.decode()))
     })
     const click = (name) => page.getByRole('button', { name, exact: true }).first().click()
+    if (mode === 'pages') {
+      const save = () => page.evaluate(() => localStorage.getItem('north.sunspire.v2'))
+      const before = await save()
+      assert.ok(before)
+      await page.evaluate(() => localStorage.setItem('unrelated', 'keep'))
+      await click('ตั้งค่า')
+      await click('ลบเซฟ')
+      await click('ยกเลิก')
+      assert.equal(await save(), before)
+      await click('ลบเซฟ')
+      await page.evaluate(() => {
+        Storage.prototype.removeItem = () => {
+          throw new Error('blocked')
+        }
+      })
+      await click('ยืนยันลบถาวร')
+      await page.getByRole('alert').waitFor()
+      assert.equal(await save(), before)
+      await page.reload()
+      await click('ตั้งค่า')
+      await click('ลบเซฟ')
+      await click('ยืนยันลบถาวร')
+      await page.locator('.origins').waitFor()
+      assert.equal(await save(), null)
+      assert.equal(await page.evaluate(() => localStorage.getItem('unrelated')), 'keep')
+      await page.reload()
+      await page.locator('.origins').waitFor()
+      assert.equal(await page.locator('.origins-list button').count(), 7)
+      await page.getByRole('button', { name: /Mage/ }).click()
+      await click('เริ่มผจญภัย')
+      await page.locator('.lobby').waitFor()
+      assert.equal(JSON.parse(await save()).lead, 3)
+    }
     await click('อัญเชิญ')
     await page.locator('.summon').waitFor()
     await click('หน้าหลัก')

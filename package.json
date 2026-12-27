@@ -8,10 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "test": "tsx --test tests/*.test.ts",
     "preview": "vite preview",
-    "standalone": "node scripts/standalone.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:controls": "node tests/controls.mjs",
-    "pages": "node scripts/standalone.mjs --pages",
+    "pages": "node scripts/pages.mjs",
     "test:launch": "node tests/launch.mjs"
   },
   "dependencies": {

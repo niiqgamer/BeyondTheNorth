@@ -334,7 +334,9 @@ function Profile() {
   )
 }
 function Backups() {
-  const { a, t, toast, update, go, setHero } = useGame()
+  const { a, t, toast, update, go, setHero, deleteSave } = useGame()
+  const [deletion, setDeletion] = useState<'closed' | 'confirm' | 'failed'>('closed')
+  const cancel = () => setDeletion('closed')
   const [candidate, set] = useState<Save>()
   const download = () => {
     const link = document.createElement('a')
@@ -373,6 +375,29 @@ function Backups() {
           }}
         />
       </label>
+      <button className="btn danger flex" onClick={() => setDeletion('confirm')}>
+        {t('delete_save')}
+      </button>
+      {deletion !== 'closed' && (
+        <Modal title={t('delete_save')} close={cancel}>
+          <h3>{a.name}</h3>
+          <p>{t('delete_warning')}</p>
+          {deletion === 'failed' && <p role="alert">{t('delete_failed')}</p>}
+          <div className="row">
+            <button autoFocus className="btn" onClick={cancel}>
+              {t('cancel')}
+            </button>
+            <button
+              className="btn danger"
+              onClick={() => {
+                if (!deleteSave()) setDeletion('failed')
+              }}
+            >
+              {t('confirm_delete')}
+            </button>
+          </div>
+        </Modal>
+      )}
       {candidate && (
         <Modal title={t('restore')} close={() => set(undefined)}>
           <h3>
