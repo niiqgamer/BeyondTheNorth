@@ -1652,3 +1652,78 @@ label.btn {
 .settings input[type='range'] {
   min-height: 32px;
 }
+
+.origins {
+  height: 100%;
+  padding: 48px 54px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 36px;
+  background: linear-gradient(#080f21ec, #19203980 48%, #080e1cf7);
+}
+.origins-title {
+  text-align: center;
+  text-shadow: 0 2px 5px #070b14;
+}
+.origins-title small {
+  font: 700 22px var(--title);
+  letter-spacing: 6px;
+  color: var(--gold);
+}
+.origins h1 {
+  font: 700 50px var(--title);
+  margin: 6px 0;
+}
+.origins-list {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+.origins-list button {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  padding-bottom: 26px;
+  border: 1px solid #bca072ab;
+  border-radius: 100px 100px 10px 10px;
+  background: radial-gradient(ellipse at 50% 43%, #51607dba, #101728ed 72%);
+}
+.origins-list button[aria-pressed='true'] {
+  border-color: #ffe2a2;
+  box-shadow:
+    inset 0 0 0 4px #664328,
+    inset 0 0 0 5px #ffdb91,
+    0 0 26px #ffc66561;
+  background: radial-gradient(ellipse at 50% 42%, #ffe6af, #8c603d 55%, #2b1920 80%);
+  color: #ffe4a5;
+}
+.origins-list strong {
+  font: 700 26px var(--title);
+}
+.origins-list .model {
+  inset: 5% 0 24%;
+  align-items: center;
+}
+.origins-list img {
+  max-width: 109%;
+}
+.origins-details {
+  display: grid;
+  grid-template-columns: 1fr 300px auto;
+  align-items: center;
+  gap: 36px;
+  padding: 24px 30px;
+  border-block: 1px solid var(--line);
+  background: #0c1323d9;
+}
+.origins h2 {
+  font: 700 26px var(--serif);
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.origins input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}

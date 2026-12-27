@@ -58,6 +58,8 @@ try {
       await page.context().setOffline(true)
       await page.setContent(await readFile('dist/Beyond-the-North.html', 'utf8'))
     }
+    await page.getByRole('button', {name: /Rogue/}).click()
+    await page.getByRole('button', {name: 'เริ่มผจญภัย'}).click()
     await page.locator('.lobby').waitFor()
     await page.evaluate(async () => {
       await Promise.all([...document.images].map((img) => img.decode()))

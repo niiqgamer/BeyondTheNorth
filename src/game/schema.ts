@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { C, H, J, currentRules, gear, maps } from './data'
+import { C, H, J, isProtagonist, currentRules, gear, maps } from './data'
 
 const natural = z.int().min(0)
 const index = (list: unknown[]) => natural.max(list.length - 1)
-const profile = natural.max(5)
+const profile = natural.refine(isProtagonist)
 const hero = index(H)
 const name = z.string().trim().min(1).max(16)
 // Legacy saves had two Upper skills. Keep the higher rank and move Signature to slot 2.
@@ -105,7 +105,10 @@ const settings = z.object({
   ult: z.boolean(),
   speed: natural.min(1).max(3),
 })
-const profileKey = z.string().regex(/^[0-5]$/)
+const profileKey = z
+  .string()
+  .regex(/^(0|[1-9]\d*)$/)
+  .refine((key) => isProtagonist(Number(key)))
 const heroKey = z.string().regex(/^\d+$/)
 const strings = z.array(z.string())
 export const playerSave = z
@@ -139,7 +142,7 @@ export const playerSave = z
     event: z.boolean(),
     settings,
     tower: natural,
-    expedition: z.object({ id: hero.min(6), end: natural }).nullable(),
+    expedition: z.object({ id: hero.refine((id) => !isProtagonist(id)), end: natural }).nullable(),
     guild: z.string().max(20),
     marks: natural,
   })
@@ -156,7 +159,7 @@ export const playerSave = z
         (p) =>
           !p.includes(a.lead) ||
           new Set(p).size !== 5 ||
-          p.some((i) => !a.heroes[i] || (i < 6 && i !== a.lead)),
+          p.some((i) => !a.heroes[i] || (isProtagonist(i) && i !== a.lead)),
       )
     )
       return false

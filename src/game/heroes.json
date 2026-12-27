@@ -38,8 +38,8 @@
     "element": 3,
     "faction": 2,
     "rarity": 3,
-    "bio": "He charts hidden passes by the call of night birds.",
-    "bioThai": "เขาค้นหาเส้นทางลับจากเสียงนกกลางคืน",
+    "bio": "She charts hidden passes by the call of night birds.",
+    "bioThai": "นางค้นหาเส้นทางลับจากเสียงนกกลางคืน",
     "art": 2,
     "bond": 6,
     "growth": 1.01
@@ -53,7 +53,7 @@
     "element": 1,
     "faction": 3,
     "rarity": 3,
-    "bio": "The heir of the winter court traded his crown for a word of true magic.",
+    "bio": "The heir of the winter court traded her crown for a word of true magic.",
     "bioThai": "ทายาทแห่งฤดูหนาวแลกมงกุฎกับเวทมนตร์แท้จริง",
     "art": 3,
     "bond": 11,
@@ -268,5 +268,20 @@
     "art": 17,
     "bond": 14,
     "growth": 1.12
+  },
+  {
+    "id": 18,
+    "name": "Silas",
+    "title": "Shadow of the Pass",
+    "thai": "เงาแห่งช่องเขา",
+    "job": 6,
+    "element": 7,
+    "faction": 2,
+    "rarity": 3,
+    "bio": "He stole the keys to the northern gate and now leads the company through it.",
+    "bioThai": "เขาขโมยกุญแจประตูเหนือเพื่อนำพวกพ้องฝ่าเข้าไป",
+    "art": 18,
+    "bond": 9,
+    "growth": 1
   }
 ]

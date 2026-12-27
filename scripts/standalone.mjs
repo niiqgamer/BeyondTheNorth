@@ -28,6 +28,7 @@ if (process.argv.includes('--pages')) {
   for (const dir of ['art', 'audio']) {
     const mime = dir === 'art' ? 'image/webp' : 'audio/mpeg'
     for (const name of readdirSync('public/' + dir)) {
+      if (dir === 'art' && !name.endsWith('.webp')) continue
       const file = '/' + dir + '/' + name
       files[file] = 'data:' + mime + ';base64,' + readFileSync('public' + file).toString('base64')
     }

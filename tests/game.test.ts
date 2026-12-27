@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { C, H, J, gear, maps, validate } from '../src/game/data'
+import { C, H, J, protagonists, companions, gear, maps, validate } from '../src/game/data'
 import {
   parseSave,
+  newPlayer,
   fresh,
   settle,
   swap,
@@ -32,8 +33,8 @@ import art from '../src/game/manifest.json'
 
 test('content IDs, reference integrity and packaged assets', () => {
   validate()
-  assert.equal(J.length, 6)
-  assert.equal(H.length, 18)
+  assert.equal(J.length, 7)
+  assert.equal(H.length, 19)
   assert.equal(gear.length, 30)
   assert.equal(C.goods.length, 10)
   for (const path of JSON.stringify(art).match(/\/art\/[\w.]+/g)!)
@@ -120,12 +121,12 @@ test('stamina, first clear, inventory, quests and repeat rewards', () => {
 })
 test('all classes share inventory and keep levels, party presets and synergies', () => {
   const a = fresh()
-  for (const j of J) {
-    assert.ok(choose(a, j.id, j.name))
-    assert.ok(train(a, j.id, 'level'))
+  for (const id of protagonists) {
+    assert.ok(choose(a, id, H[id].name))
+    assert.ok(train(a, id, 'level'))
     suggest(a)
     assert.equal(new Set(party(a)).size, 5)
-    assert.ok(party(a).includes(j.id))
+    assert.ok(party(a).includes(id))
     assert.ok(snapshot(a).every((h) => h.hp > 0))
   }
   choose(a, 0, 'Iris')
@@ -286,4 +287,40 @@ test('profile names, locks and dye survive save and load', () => {
   assert.equal(saved.names[3], 'จันทร์')
   assert.equal(saved.dyes[3], 19)
   assert.ok(saved.heroes[3].lock)
+})
+
+test('each starting profile leads all presets, saves and controls the campaign MC', () => {
+  assert.deepEqual(
+    protagonists.map((id) => J[H[id].job].name),
+    ['Warrior', 'Ranger', 'Rogue', 'Mage', 'Incanter', 'Priest', 'Paladin'],
+  )
+  for (const id of protagonists) {
+    const a = newPlayer()
+    assert.ok(a.choosing)
+    assert.ok(choose(a, id, 'North'))
+    const restored = parseSave(JSON.stringify(a))
+    assert.ok(!restored.choosing)
+    assert.equal(restored.lead, id)
+    assert.ok(restored.parties.every((p) => p.includes(id)))
+    assert.ok(!companions.some((c) => c.id === id))
+    const run = enter(restored, 0)!
+    const mc = run.team[run.mcId!]
+    assert.equal(mc.art, id)
+    assert.equal(mc.name, 'North')
+    assert.equal(mc.job, H[id].job)
+    assert.equal(simulate(run).result, 'win')
+  }
+})
+
+test('pre-Rogue saves keep progress and can switch to Rogue and back', () => {
+  const old = fresh()
+  old.fragments.pop()
+  old.fragments[17] = 21
+  const a = parseSave(JSON.stringify(old))
+  assert.equal(a.fragments[17], 21)
+  assert.equal(a.fragments[18], 0)
+  assert.ok(choose(a, 18, 'Silas'))
+  assert.ok(choose(a, 0, 'Caelan'))
+  assert.ok(!owned(a).includes(18))
+  assert.ok(!swap(a, 1, 18))
 })

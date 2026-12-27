@@ -115,7 +115,7 @@ export function enter(
   }
 }
 function entity(base: ReturnType<typeof snapshot>[number], id: number, slot: number, rows: SkillRow[]) {
-  const magic = base.job >= 3,
+  const magic = base.job >= 3 && base.job <= 5,
     trait = J[base.job].trait
   return {
     ...base,
@@ -380,7 +380,7 @@ export class Battle {
       this.emit('miss', u, v)
       return
     }
-    const magic = u.job >= 3,
+    const magic = u.job >= 3 && u.job <= 5,
       k = C.defenseK,
       def = (magic ? v.mdef : v.def) * (1 - u.penetration)
     const element = C.beats[u.element] === v.element ? C.advantage : 1
