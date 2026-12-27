@@ -11,6 +11,30 @@ export const activeSlots = ['Basic Skill', 'Upper Skill', 'Signature Skill'] as 
 export const signatureSlot = activeSlots.indexOf('Signature Skill')
 export type SlotName = 'Normal Attack' | (typeof activeSlots)[number]
 
+export type Aim = 'self' | 'weakest' | 'revive' | 'back' | 'foe'
+export const effectKinds = ['damage', 'heal', 'shield', 'dispel', 'revive', 'status'] as const
+export const effectScopes = ['target', 'self', 'allies', 'foes'] as const
+// Effects resolve in order on every hit frame. `ratio` is a share of the skill's scaled power (1 if absent).
+export type SkillEffect = {
+  kind: (typeof effectKinds)[number]
+  to: (typeof effectScopes)[number]
+  ratio?: number
+  status?: string
+  seconds?: number
+  flat?: number
+}
+export type SkillRow = {
+  id: number
+  name: string
+  thai: string
+  power: number
+  cd: number
+  mana: number
+  aim: Aim
+  hits?: number
+  effects: SkillEffect[]
+}
+
 export type Skill = {
   slotName: SlotName
   slot: number
@@ -20,7 +44,7 @@ export type Skill = {
   cast_time: number
   channel_time: number
   recovery_time: number
-  target_policy: 'self' | 'weakest' | 'revive' | 'back' | 'foe'
+  target_policy: Aim
   conditions: ('injured' | 'reserveMana' | 'ultimate')[]
   hit_frames: number[]
   interruptible: boolean
@@ -31,12 +55,14 @@ export type Cast = {
   target: number
 }
 
+const hitGap = 3
 // All times are ticks relative to skill start. Basic attacks use slot -1.
-export function makeSkill(slot: number, effect: string, seconds: number): Skill {
-  const twin = effect === 'twin'
+export function makeSkill(slot: number, seconds: number, row?: SkillRow): Skill {
+  const hits = row?.hits ?? 1
   const cast = slot < 0 ? 6 : slot === signatureSlot ? 13 : 8
-  const conditions: Skill['conditions'] = slot === signatureSlot ? ['ultimate'] : slot < 0 ? [] : ['reserveMana']
-  if (effect === 'heal' || effect === 'cleanse') conditions.push('injured')
+  const conditions: Skill['conditions'] =
+    slot === signatureSlot ? ['ultimate'] : slot < 0 ? [] : ['reserveMana']
+  if (row?.aim === 'weakest' && row.effects.some((e) => e.kind === 'heal')) conditions.push('injured')
   return {
     slot,
     slotName: slot === -1 ? 'Normal Attack' : activeSlots[slot],
@@ -44,20 +70,11 @@ export function makeSkill(slot: number, effect: string, seconds: number): Skill 
     cooldown_remaining: 0,
     priority: slot < 0 ? 0 : slot === signatureSlot ? 4 : 3 - slot,
     cast_time: cast,
-    channel_time: twin ? 3 : 0,
+    channel_time: (hits - 1) * hitGap,
     recovery_time: 6,
-    target_policy:
-      effect === 'summon'
-        ? 'self'
-        : effect === 'revive'
-          ? 'revive'
-          : ['shield', 'heal', 'cleanse', 'ward'].includes(effect)
-            ? 'weakest'
-            : effect === 'snipe'
-              ? 'back'
-              : 'foe',
+    target_policy: row?.aim ?? 'foe',
     conditions,
-    hit_frames: twin ? [cast, cast + 3] : [cast],
+    hit_frames: Array.from({ length: hits }, (_, i) => cast + i * hitGap),
     interruptible: slot === -1,
   }
 }

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { C, H, J, gear, maps } from './data'
+import { C, H, J, currentRules, gear, maps } from './data'
 
 const natural = z.int().min(0)
 const index = (list: unknown[]) => natural.max(list.length - 1)
@@ -61,6 +61,8 @@ const cmd = z
   .refine((x) => x.kind !== 'cast' || (x.slot !== undefined && x.who < 5))
 const battle = z
   .object({
+    // Attempts recorded before multi-effect skills carry no rules version.
+    rules: natural.min(1).max(currentRules).default(1),
     id: natural,
     seed: natural,
     mcId: natural.max(4).optional(),

@@ -1,4 +1,4 @@
-import { activeSlots, signatureSlot } from '../game/combat'
+import { activeSlots, signatureSlot, type SkillRow } from '../game/combat'
 import { translator } from '../game/i18n'
 import React, { createContext, useContext } from 'react'
 import { ChevronLeft, Home, X, Plus } from 'lucide-react'
@@ -282,19 +282,16 @@ export function HeroSelect({ value, set }: { value: number; set: (n: number) => 
   )
 }
 const effectLabels: Record<string, string[]> = {
+  damage: ['Damage', 'โจมตี'],
   heal: ['Restore HP', 'ฟื้นพลัง'],
-  cleanse: ['Party heal & dispel', 'รักษาทีมและล้างสถานะ'],
-  revive: ['Revive & party heal', 'คืนชีพและรักษาทีม'],
-  ward: ['Party shield', 'โล่ทีม'],
+  revive: ['Revive', 'คืนชีพ'],
   shield: ['Shield', 'โล่'],
+  dispel: ['Dispel', 'ลบสถานะ'],
   stun: ['Stun', 'มึนงง'],
-  twin: ['Two hits', 'โจมตีสองครั้ง'],
-  snipe: ['Backline shot', 'โจมตีแนวหลัง'],
-  aoe: ['All foes', 'ศัตรูทั้งหมด'],
   burn: ['Burn', 'เผาไหม้'],
   freeze: ['Freeze', 'แช่แข็ง'],
   poison: ['Poison', 'พิษ'],
-  taunt: ['Area taunt', 'ยั่วยุหมู่'],
+  taunt: ['Taunt', 'ยั่วยุ'],
   summon: ['Summon wisp', 'เรียกภูต'],
   silence: ['Silence', 'ใบ้'],
   expose: ['Vulnerability', 'รับความเสียหายเพิ่ม'],
@@ -311,6 +308,17 @@ const effectLabels: Record<string, string[]> = {
 export function effectName(effect: string, th: boolean) {
   return effectLabels[effect]?.[+th] ?? effect
 }
+const scopeLabels = { allies: ['party', 'ทั้งทีม'], foes: ['all foes', 'ศัตรูทั้งหมด'] }
+export function skillEffects(row: SkillRow, th: boolean) {
+  return row.effects
+    .map(({ kind, status, to }) => {
+      let label = effectName(status ?? kind, th)
+      if (to === 'allies' || to === 'foes') label += ' (' + scopeLabels[to][+th] + ')'
+      else if (kind === 'damage' && row.aim === 'back') label += th ? ' (แนวหลัง)' : ' (backline)'
+      return kind === 'damage' && row.hits ? label + ' ×' + row.hits : label
+    })
+    .join(' + ')
+}
 export function SkillInfo({ id, slot }: { id: number; slot: number }) {
   const { a, local, t } = useGame(),
     s = S[J[H[id].job].skills[slot]],
@@ -323,7 +331,7 @@ export function SkillInfo({ id, slot }: { id: number; slot: number }) {
         {local(s)} · Lv. {h.skills[slot] + 1}
       </b>{' '}
       <span>
-        {effectName(s.effect, a.settings.th)} ·{' '}
+        {skillEffects(s, a.settings.th)} ·{' '}
         {Math.round(skillRatio(s.power, h.skills[slot], h.awake && slot === signatureSlot) * 100)}% ·{' '}
         {s.mana} MP · {s.cd}s
       </span>

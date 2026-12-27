@@ -4,8 +4,19 @@ import { Pause, Play, Flag, ScrollText, RotateCcw, Crosshair } from 'lucide-reac
 import { Battle, fps, towerStage, skillRatio, type RecordInput } from '../game/battle'
 import { Scene, position } from '../game/scene'
 import { settle, unlock } from '../game/account'
-import { C, H, J, E, maps, S, gear } from '../game/data'
-import { art, effectName, useGame, Icon, Portrait, Cost, Line, Particles, Modal } from './common'
+import { C, H, J, E, maps, gear } from '../game/data'
+import {
+  art,
+  effectName,
+  skillEffects,
+  useGame,
+  Icon,
+  Portrait,
+  Cost,
+  Line,
+  Particles,
+  Modal,
+} from './common'
 import { Stars } from './Pages'
 import { sound } from '../game/audio'
 
@@ -173,6 +184,13 @@ export default function Fight({
                             expose: '↓',
                             silence: '×',
                             summon: '✧',
+                            regen: '✚',
+                            immunity: '◈',
+                            invulnerable: '★',
+                            slow: '≈',
+                            bleed: '♦',
+                            blind: '◌',
+                            confusion: '?',
                           } as Record<string, string>
                         )[k] ?? k}
                       </span>
@@ -264,14 +282,14 @@ export default function Fight({
                 </button>
                 <div className="unit-skills">
                   {u.skills.map((skill, i) => {
-                    const k = S[J[u.job].skills[i]]
+                    const k = b.skillRow(u, i)
                     const cd = Math.ceil(skill.cooldown_remaining / fps)
                     const casting = u.pending?.skill === skill
                     const label = t(skill.slotName) + ' · ' + local(k) + ' · ' + k.mana + ' MP'
                     const title =
                       label +
                       ' · ' +
-                      effectName(k.effect, s.th) +
+                      skillEffects(k, s.th) +
                       ' · ' +
                       Math.round(
                         skillRatio(k.power, u.levels[i], u.awake && i === signatureSlot) * 100,
