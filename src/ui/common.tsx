@@ -32,6 +32,7 @@ export type Context = {
   setHero: (i: number) => void
   start: (i: number, d?: number, mode?: Mode, record?: RecordInput, repeat?: boolean) => void
   toast: (s: string) => void
+  deleteSave: () => boolean
   back: () => void
 }
 export const ctx = createContext<Context>(null!)

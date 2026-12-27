@@ -1643,6 +1643,11 @@ pre {
 label.btn {
   cursor: pointer;
 }
+.btn.danger {
+  background: linear-gradient(#913948, #591d2a);
+  border-color: #ed9d91;
+  color: #fff4ec;
+}
 .settings .scroll {
   gap: 11px;
 }

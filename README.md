@@ -16,6 +16,8 @@ A single-player, landscape browser RPG. Lead a company of five from Sunspire to 
 
 หลังชนะ ให้เปิด **อุปกรณ์** เพื่อสวมใส่และตีบวก หรือเปิด **วีรชน** เพื่อเพิ่มเลเวล ใช้ **ตั้งค่า → สำรองเซฟ** ก่อนย้ายไฟล์เกม ล้างข้อมูลเบราว์เซอร์ หรือเปลี่ยนอุปกรณ์ แล้วกด **นำเข้าเซฟ** บนอุปกรณ์ใหม่
 
+หากต้องการเริ่มใหม่ เลือก **ตั้งค่า → สำรองเซฟ** เพื่อเก็บไฟล์ไว้ก่อน แล้วเลือก **ลบเซฟ → ยืนยันลบถาวร** เกมจะกลับไปหน้าเลือกตัวละครทั้ง 7 อาชีพ ไฟล์สำรองที่ดาวน์โหลดไว้จะยังอยู่
+
 ## Play
 
 - [Play on GitHub Pages](https://niiqgamer.github.io/BeyondTheNorth/) or extract the complete repository ZIP and open the top-level `index.html` alongside `play/` and `public/`. The GitHub file viewer shows source code.
