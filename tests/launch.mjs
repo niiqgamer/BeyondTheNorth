@@ -69,6 +69,8 @@ try {
     await click('ผจญภัย')
     await page.locator('.info .gold').click()
     await page.locator('.fightbar').waitFor()
+    assert.equal(await page.locator('.unit-card').count(), 5)
+    assert.equal(await page.locator('.unit-skills .cast').count(), 15)
     await page.locator('.loading').waitFor({ state: 'hidden' })
     await page.locator('.fighthead .round').click()
     await page.getByRole('dialog', { name: 'หยุดชั่วคราว' }).waitFor()
