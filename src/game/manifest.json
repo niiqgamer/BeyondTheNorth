@@ -9,123 +9,162 @@
   "sprites": [
     {
       "body": "/art/mcPALADIN.webp",
-      "face": [51, 8]
+      "face": [51, 8],
+      "stand": [49, 96, 48, 1]
     },
     {
       "body": "/art/mcWARRIOR.webp",
-      "face": [39, 8]
+      "face": [39, 8],
+      "stand": [33, 98, 45, 1]
     },
     {
       "body": "/art/mcRANGER.webp",
-      "face": [47, 10]
+      "face": [47, 10],
+      "stand": [43, 95, 36, 1]
     },
     {
       "body": "/art/mcMAGE.webp",
-      "face": [47, 13]
+      "face": [47, 13],
+      "stand": [41, 97, 56, 2]
     },
     {
       "body": "/art/mcPRIEST.webp",
-      "face": [43, 12]
+      "face": [43, 12],
+      "stand": [51, 98, 42, 2]
     },
     {
       "body": "/art/mcINCANTER.webp",
-      "face": [51, 9]
+      "face": [51, 9],
+      "stand": [51, 98, 41, 1]
     },
     {
       "body": "/art/h6.webp",
       "face": [56, 11],
-      "attack": "/art/a6.webp"
+      "attack": "/art/a6.webp",
+      "stand": [53, 97, 52, 1],
+      "lunge": [46, 100, 81, 0]
     },
     {
       "body": "/art/h7.webp",
       "face": [59, 13],
-      "attack": "/art/a7.webp"
+      "attack": "/art/a7.webp",
+      "stand": [50, 99, 74, 0],
+      "lunge": [44, 100, 78, 0]
     },
     {
       "body": "/art/h8.webp",
       "face": [55, 13],
-      "attack": "/art/a8.webp"
+      "attack": "/art/a8.webp",
+      "stand": [48, 98, 74, 1],
+      "lunge": [45, 100, 81, 3]
     },
     {
       "body": "/art/h9.webp",
       "face": [59, 12],
-      "attack": "/art/a9.webp"
+      "attack": "/art/a9.webp",
+      "stand": [60, 96, 73, 1],
+      "lunge": [45, 99, 83, 0]
     },
     {
       "body": "/art/h10.webp",
       "face": [59, 12],
-      "attack": "/art/a10.webp"
+      "attack": "/art/a10.webp",
+      "stand": [52, 97, 77, 2],
+      "lunge": [50, 100, 98, 0]
     },
     {
       "body": "/art/h11.webp",
       "face": [51, 11],
-      "attack": "/art/a11.webp"
+      "attack": "/art/a11.webp",
+      "stand": [49, 97, 69, 4],
+      "lunge": [40, 99, 80, 0]
     },
     {
       "body": "/art/h12.webp",
       "face": [61, 19],
-      "attack": "/art/a12.webp"
+      "attack": "/art/a12.webp",
+      "stand": [54, 94, 83, 8],
+      "lunge": [44, 99, 78, 1]
     },
     {
       "body": "/art/h13.webp",
       "face": [55, 13],
-      "attack": "/art/a13.webp"
+      "attack": "/art/a13.webp",
+      "stand": [54, 95, 66, 1],
+      "lunge": [44, 100, 83, 1]
     },
     {
       "body": "/art/h14.webp",
       "face": [56, 11],
-      "attack": "/art/a14.webp"
+      "attack": "/art/a14.webp",
+      "stand": [44, 95, 72, 2],
+      "lunge": [47, 100, 82, 2]
     },
     {
       "body": "/art/h15.webp",
       "face": [58, 16],
-      "attack": "/art/a15.webp"
+      "attack": "/art/a15.webp",
+      "stand": [54, 97, 62, 5],
+      "lunge": [51, 100, 97, 1]
     },
     {
       "body": "/art/h16.webp",
       "face": [59, 10],
-      "attack": "/art/a16.webp"
+      "attack": "/art/a16.webp",
+      "stand": [58, 98, 59, 2],
+      "lunge": [45, 100, 89, 0]
     },
     {
       "body": "/art/h17.webp",
       "face": [56, 14],
-      "attack": "/art/a17.webp"
+      "attack": "/art/a17.webp",
+      "stand": [50, 97, 84, 2],
+      "lunge": [50, 100, 90, 3]
     },
     {
       "body": "/art/mcROGUE.webp",
-      "face": [48, 9]
+      "face": [48, 9],
+      "stand": [46, 98, 45, 1]
     },
     {
       "body": "/art/h19.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [62, 82, 60, 20]
     },
     {
       "body": "/art/h20.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [58, 86, 60, 7]
     },
     {
       "body": "/art/h21.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [55, 89, 81, 2]
     },
     {
       "body": "/art/h22.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [53, 94, 62, 8]
     },
     {
       "body": "/art/h23.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [38, 96, 6, 5]
     },
     {
       "body": "/art/h24.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [51, 92, 59, 2]
     },
     {
       "body": "/art/h25.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [48, 95, 80, 2]
     },
     {
       "body": "/art/h18.webp",
-      "face": [50, 25]
+      "face": [50, 25],
+      "stand": [46, 84, 73, 18]
     }
   ],
   "icons": [

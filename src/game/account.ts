@@ -42,6 +42,8 @@ export type Save = {
   crystal: number
   energy: number
   regen: number
+  /* When the idle treasure was last collected, in epoch milliseconds. */
+  idle: number
   bag: number[]
   fragments: number[]
   stars: number[][]
@@ -130,6 +132,7 @@ export function fresh(now = Date.now()): Save {
     ...C.initial,
     bag: C.initial.bag.slice(),
     regen: now,
+    idle: now,
     fragments: H.map(() => 0),
     stars: C.difficulty.map(() => maps.map(() => 0)),
     xp: 0,
@@ -372,6 +375,8 @@ export function draw(a: Save, b: number, n: 1 | 10, rng = Math.random) {
   return pulls
 }
 export function regenerate(a: Save, now = Date.now()) {
+  // A corrected device clock must not leave the treasure waiting for a future date.
+  a.idle = Math.min(a.idle, now)
   const step = C.regenSeconds * 1000
   const n = Math.floor((now - a.regen) / step)
   if (a.energy >= C.maxEnergy) a.regen = now
@@ -379,6 +384,31 @@ export function regenerate(a: Save, now = Date.now()) {
     a.energy = Math.min(C.maxEnergy, a.energy + n)
     a.regen += n * step
   }
+}
+export function idleLoot(a: Save, now = Date.now()) {
+  const limit = C.idle.hours * 60
+  const minutes = Math.max(0, Math.min(limit, Math.floor((now - a.idle) / 60000)))
+  const { loot } = maps[Math.max(0, a.stars[0].filter(Boolean).length - 1)]
+  const earn = (perHour: number) => Math.floor((minutes / 60) * perHour)
+  return {
+    minutes,
+    full: minutes === limit,
+    gold: earn(loot.gold * C.idle.gold),
+    crystal: earn(C.idle.crystal),
+    goods: [
+      [1, earn(loot.ore * C.idle.ore)],
+      [0, earn(C.idle.tonic)],
+    ],
+  }
+}
+export function collectIdle(a: Save, now = Date.now()) {
+  const { gold, crystal, goods } = idleLoot(a, now)
+  if (!gold) return false
+  a.gold += gold
+  a.crystal += crystal
+  for (const [item, n] of goods) a.bag[item] += n
+  a.idle = now
+  return true
 }
 export function questKey(index: number, now = Date.now()) {
   const q = C.quests[index],
@@ -496,6 +526,8 @@ export function parseSave(raw: string): Save {
     version: 2,
     names: saved.names ?? { [saved.lead]: saved.name },
     dyes: saved.dyes ?? {},
+    // Saves predating idle treasure start gathering now.
+    idle: saved.idle ?? Date.now(),
     settings: { ...defaults.settings, ...saved.settings },
   })
   regenerate(a)

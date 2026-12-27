@@ -6,6 +6,7 @@ import { enter, type RecordInput } from './game/battle'
 import { configure } from './game/audio'
 import { ctx, type Page, type Context, art } from './ui/common'
 import { Lobby } from './ui/Lobby'
+import { FrameDefs } from './ui/Frame'
 import { CharacterSelect } from './ui/CharacterSelect'
 import { Formation, Heroes, Equipment } from './ui/Roster'
 import { Adventure, Other, Summon } from './ui/Pages'
@@ -152,6 +153,7 @@ function App() {
         style={{ ...size, backgroundImage: 'url(' + art.scenes.lobby + ')' }}
         className={a.settings.low ? 'low' : ''}
       >
+        <FrameDefs />
         <Suspense fallback={<div className="loading">{title}</div>}>
           {a.choosing ? (
             <CharacterSelect />

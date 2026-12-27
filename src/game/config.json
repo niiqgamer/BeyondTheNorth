@@ -302,6 +302,13 @@
     }
   ],
   "raidFragments": 5,
+  "idle": {
+    "hours": 24,
+    "gold": 0.5,
+    "ore": 0.5,
+    "crystal": 4,
+    "tonic": 0.5
+  },
   "economy": {
     "bossShards": 2,
     "repeatCrystals": 20,

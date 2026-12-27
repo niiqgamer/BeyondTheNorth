@@ -6,6 +6,7 @@ import { C, H, J, S, gear } from '../game/data'
 import { type Save, type Item } from '../game/account'
 import { skillRatio, type RecordInput, type Mode } from '../game/battle'
 import { art } from '../game/assets'
+import { Frame } from './Frame'
 export { art }
 export type Page =
   | 'lobby'
@@ -75,51 +76,57 @@ export function Icon({
     />
   )
 }
-export function Portrait({
-  id,
-  size = 72,
-  plain = false,
-}: {
-  id: number
-  size?: number
-  plain?: boolean
-}) {
+export function Portrait({ id, size = 72 }: { id: number; size?: number }) {
   const { a } = useGame()
   const [x, y] = art.sprites[id].face
   return (
-    <span
-      className={'portrait ' + (plain ? 'plain' : '')}
-      style={{ width: size, height: size, borderColor: C.colors[H[id].rarity] }}
-    >
-      <img
-        draggable={false}
-        src={art.sprites[id].body}
-        style={{
-          filter: 'hue-rotate(' + (a.dyes[id] || 0) + 'deg)',
-          left: 50 + '%',
-          top: '45%',
-          transform: 'translate(-' + x + '%,-' + y + '%)',
-        }}
-        alt=""
-      />
+    <span className="portrait" style={{ width: size, height: size }}>
+      <span className="crop">
+        <img
+          draggable={false}
+          src={art.sprites[id].body}
+          style={{
+            filter: 'hue-rotate(' + (a.dyes[id] || 0) + 'deg)',
+            left: 50 + '%',
+            top: '45%',
+            transform: 'translate(-' + x + '%,-' + y + '%)',
+          }}
+          alt=""
+        />
+      </span>
+      <Frame tier={H[id].rarity} />
     </span>
   )
 }
-export function Model({ id, flip = false, dye }: { id: number; flip?: boolean; dye?: number }) {
+export function Model({ id, dye, grounded = false }: { id: number; dye?: number; grounded?: boolean }) {
   const { a } = useGame()
+  const { body, stand } = art.sprites[id]
+  const [x, y] = stand
+  // Move the painted feet, rather than the image edge, onto the floor point.
+  const place = 'translate(' + (50 - x) + '%,' + (100 - y) + '%)'
+  const origin = x + '% ' + y + '%'
   return (
     <span
-      className="model"
-      style={{
-        filter: (dye ?? a.dyes[id]) ? 'hue-rotate(' + (dye ?? a.dyes[id]) + 'deg)' : '',
-        transform: flip ? 'scaleX(-1)' : '',
-      }}
+      className={grounded ? 'model grounded' : 'model'}
+      style={{ filter: (dye ?? a.dyes[id]) ? 'hue-rotate(' + (dye ?? a.dyes[id]) + 'deg)' : '' }}
     >
+      {grounded && (
+        <img
+          className="cast-shadow"
+          draggable={false}
+          src={body}
+          alt=""
+          style={{ transform: place + ' skewX(38deg) scaleY(-0.26)', transformOrigin: origin }}
+        />
+      )}
       <img
         draggable={false}
-        src={art.sprites[id].body}
+        src={body}
         alt=""
-        style={{ animationDelay: -id * 0.71 + 's' }}
+        style={{
+          animationDelay: -id * 0.71 + 's',
+          ...(grounded && { transform: place, transformOrigin: origin }),
+        }}
       />
     </span>
   )

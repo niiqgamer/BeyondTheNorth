@@ -137,6 +137,7 @@ export function validate() {
   z.array(z.string().min(1)).length(2).array().parse(Object.values(phrases))
   z.array(index(C.elements)).length(C.elements.length).parse(C.beats)
   for (const price of Object.values(C.upgrade)) pos.parse(price)
+  for (const rate of Object.values(C.idle)) pos.parse(rate)
   for (const offer of C.shop) z.object({ item: index(C.goods), gold: pos, qty: pos }).parse(offer)
   if (C.difficulty.some((n) => n <= 0) || C.defenseK <= 0 || new Set(C.party).size !== 5)
     throw Error('Bad balance configuration')

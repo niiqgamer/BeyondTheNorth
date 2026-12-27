@@ -127,6 +127,7 @@ export const playerSave = z
     crystal: natural,
     energy: natural,
     regen: natural,
+    idle: natural,
     bag: z.array(natural).length(C.goods.length),
     fragments: z.array(natural).length(H.length),
     stars: z.array(z.array(natural.max(3)).length(maps.length)).length(C.difficulty.length),

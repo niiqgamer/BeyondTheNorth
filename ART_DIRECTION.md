@@ -52,6 +52,7 @@ The original illustrations were generated for this project with ImageGen and exp
 
 - The seven MCs use transparent PNG sources in `public/art/main-characters/`. Export each as `public/art/mc<CLASS>.webp` with the uppercase class name. The game uses the same sprite during attacks until matching poses are available. Rogue uses sprite 18 and Fang uses sprite 26.
 - `public/art/h6.webp` through `h17.webp` are companion full bodies. `a6.webp` through `a17.webp` are separately illustrated attack poses. Keep the feet near the bottom of the texture. Update `face` in the manifest to adjust a portrait crop as a percentage of image width and height.
+- `stand` and `lunge` in the manifest give the painted feet of the body and attack image as percentages: contact point x, lowest y, foot width and top of the figure. The battle and lobby place that point on the floor and size the shadows from it. Measure them again when you replace an image.
 - `h18.webp` through `h25.webp` face the company. The last two are larger bosses. Preserve the orientation, bottom anchor and clear alpha edges when replacing them.
 - `lobby.webp`, `map.webp`, `forest.webp` and `abbey.webp` are painted locations. Keep the top fifth readable behind interface elements. The battle camera crops a wide background around the central action.
 - The icon families use prefixes i for navigation, g for equipment and skill art, and m for materials. `adventure.webp` is a text-free frame. Labels are live, translatable text.
